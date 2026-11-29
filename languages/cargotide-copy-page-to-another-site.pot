@@ -1,0 +1,2073 @@
+# Copyright (C) 2026 ShoreZella
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: cargotide 1.0.0\n"
+"Report-Msgid-Bugs-To: https://shorezella.com/support/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-29T20:30:25+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Domain: cargotide-copy-page-to-another-site\n"
+
+#: cargotide.php:61
+msgid "Copy content"
+msgstr ""
+
+#: includes/activity.php:120
+msgid "Clear activity log"
+msgstr ""
+
+#: includes/activity.php:124
+#: includes/settings-page.php:818
+msgid "Action"
+msgstr ""
+
+#: includes/activity.php:125
+msgid "Detail"
+msgstr ""
+
+#: includes/activity.php:126
+msgid "Site"
+msgstr ""
+
+#: includes/activity.php:127
+msgid "When"
+msgstr ""
+
+#. translators: %s: how long ago, e.g. "5 mins".
+#: includes/activity.php:148
+msgid "%s ago"
+msgstr ""
+
+#. translators: %d: how many entries are kept.
+#: includes/activity.php:159
+msgid "The most recent %d actions are kept. This is a summary, not a record of what a push changed: CargoTide Pro keeps that, per transfer, with a rollback."
+msgstr ""
+
+#: includes/activity.php:169
+msgid "Permission denied."
+msgstr ""
+
+#. translators: %d: how many items.
+#: includes/activity.php:203
+msgid "%d item applied."
+msgid_plural "%d items applied."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the reason it failed.
+#: includes/activity.php:223
+msgid "Push failed: %s"
+msgstr ""
+
+#: includes/activity.php:231
+msgid "Package sent and applied."
+msgstr ""
+
+#: includes/activity.php:80
+msgid "Package built"
+msgstr ""
+
+#: includes/activity.php:81
+msgid "Pushed out"
+msgstr ""
+
+#: includes/activity.php:82
+msgid "Package applied"
+msgstr ""
+
+#: includes/activity.php:83
+msgid "Push received"
+msgstr ""
+
+#: includes/activity.php:84
+msgid "Saved site"
+msgstr ""
+
+#: includes/activity.php:94
+msgid "Recent activity"
+msgstr ""
+
+#: includes/activity.php:97
+msgid "Nothing yet. Build a package, push to a site, or import one, and it will be listed here."
+msgstr ""
+
+#: includes/admin-scripts.php:157
+msgid "Opening a transfer..."
+msgstr ""
+
+#. translators: 1: site name, 2: package size.
+#: includes/admin-scripts.php:159
+msgid "Connected to %1$s. Sending %2$s."
+msgstr ""
+
+#. translators: 1: this chunk, 2: total chunks.
+#: includes/admin-scripts.php:161
+msgid "Sending part %1$d of %2$d..."
+msgstr ""
+
+#: includes/admin-scripts.php:162
+msgid "Uploaded. Asking the site what this would change..."
+msgstr ""
+
+#: includes/admin-scripts.php:163
+msgid "Nothing has changed on that site yet."
+msgstr ""
+
+#: includes/admin-scripts.php:164
+msgid "Applying..."
+msgstr ""
+
+#: includes/admin-scripts.php:165
+msgid "Apply on the live site"
+msgstr ""
+
+#: includes/admin-scripts.php:166
+msgid "Discard this upload"
+msgstr ""
+
+#: includes/admin-scripts.php:167
+msgid "Apply this package to the other site?"
+msgstr ""
+
+#: includes/admin-scripts.php:168
+msgid "Content and images are written to the site you picked. A rollback snapshot is taken there first."
+msgstr ""
+
+#: includes/admin-scripts.php:169
+msgid "Apply it"
+msgstr ""
+
+#: includes/admin-scripts.php:170
+msgid "Push cancelled."
+msgstr ""
+
+#: includes/admin-scripts.php:171
+msgid "The push failed."
+msgstr ""
+
+#: includes/admin-scripts.php:172
+msgid "The site answered with something that was not JSON. A security plugin or proxy may be in the way."
+msgstr ""
+
+#: includes/admin-scripts.php:33
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/admin-scripts.php:34
+msgid "Confirm"
+msgstr ""
+
+#: includes/admin-scripts.php:35
+#: includes/push-page.php:469
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin-scripts.php:37
+msgid "Apply this package?"
+msgstr ""
+
+#: includes/admin-scripts.php:38
+msgid "Content and images in the package are written to this site. A rollback snapshot of everything about to be overwritten is taken first."
+msgstr ""
+
+#: includes/admin-scripts.php:39
+#: includes/settings-page.php:772
+msgid "Apply package"
+msgstr ""
+
+#: includes/admin-scripts.php:41
+msgid "Delete this package file?"
+msgstr ""
+
+#: includes/admin-scripts.php:42
+msgid "The zip is removed from this site. Nothing that was already imported anywhere is affected."
+msgstr ""
+
+#: includes/admin-scripts.php:43
+#: includes/settings-page.php:596
+msgid "Delete"
+msgstr ""
+
+#: includes/admin-scripts.php:45
+msgid "Revoke the pairing key?"
+msgstr ""
+
+#: includes/admin-scripts.php:46
+msgid "Any site holding this key stops being able to push here immediately. You can generate a new one afterwards."
+msgstr ""
+
+#: includes/admin-scripts.php:47
+msgid "Revoke key"
+msgstr ""
+
+#: includes/admin-scripts.php:49
+msgid "Remove this site?"
+msgstr ""
+
+#: includes/admin-scripts.php:50
+msgid "The saved address and its credential are deleted from this site. Nothing on the other site changes."
+msgstr ""
+
+#: includes/admin-scripts.php:51
+msgid "Remove site"
+msgstr ""
+
+#: includes/admin-scripts.php:53
+msgid "Clear the activity log?"
+msgstr ""
+
+#: includes/admin-scripts.php:54
+msgid "This removes every entry listed here. Nothing that was built, pushed or imported is affected."
+msgstr ""
+
+#: includes/admin-scripts.php:55
+msgid "Clear log"
+msgstr ""
+
+#: includes/admin-scripts.php:57
+msgid "Copied"
+msgstr ""
+
+#: includes/admin-scripts.php:60
+msgid "Press Ctrl+C"
+msgstr ""
+
+#: includes/admin-scripts.php:62
+msgid "Nothing is ticked"
+msgstr ""
+
+#: includes/admin-scripts.php:63
+msgid "Tick at least one item in the list first, then try again."
+msgstr ""
+
+#: includes/admin-scripts.php:64
+msgid "Got it"
+msgstr ""
+
+#. translators: %d: attachment id, the same on both sites.
+#. translators: %d: post id, the same on both sites.
+#: includes/import.php:100
+#: includes/import.php:879
+msgid "%d, the sending site's id, free here"
+msgstr ""
+
+#: includes/import.php:1009
+msgid "Every item in this package is already here and set to be skipped, so its images were left alone too."
+msgstr ""
+
+#. translators: %d: number of attachments renumbered.
+#: includes/import.php:1019
+msgid "Renumbered %d image(s). The two sites no longer share ids, so check the pages."
+msgstr ""
+
+#. translators: 1: the id this site will use, 2: post type holding the sender's id.
+#: includes/import.php:103
+msgid "%1$d, the sending site's id is taken here by a %2$s"
+msgstr ""
+
+#. translators: 1: plugin name, 2: how many items needed it.
+#: includes/import.php:1060
+msgid "%1$s is not active here, so %2$d item that needs it arrived intact but will not render until you activate it."
+msgid_plural "%1$s is not active here, so %2$d items that need it arrived intact but will not render until you activate it."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of custom fields repointed.
+#: includes/import.php:1079
+msgid "Repointed %d custom field(s) that referred to content by id."
+msgstr ""
+
+#. translators: %d: this site's next id.
+#: includes/import.php:108
+#: includes/import.php:887
+msgid "%d, this site's next"
+msgstr ""
+
+#. translators: %d: number of custom fields rescoped.
+#: includes/import.php:1091
+msgid "Rescoped %d custom field(s) whose CSS named a page by its id on the other site."
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/import.php:1100
+msgid "Option %s refused."
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/import.php:1110
+msgid "Option %s written."
+msgstr ""
+
+#. translators: %d: number of pages whose builder cache was rebuilt.
+#: includes/import.php:1119
+msgid "Rebuilt the page builder CSS for %d page(s)."
+msgstr ""
+
+#. translators: %s: folder path.
+#: includes/import.php:1125
+msgid "Rollback snapshot: %s"
+msgstr ""
+
+#. translators: 1: how many copies exist, 2: the id being kept, 3: the others.
+#: includes/import.php:120
+msgid "[this site holds %1$d copies of this picture: keeping %2$d, merging %3$s]"
+msgstr ""
+
+#. translators: %s: the ids that are still referenced.
+#: includes/import.php:125
+msgid "[%s still referenced, so their rows stay]"
+msgstr ""
+
+#. translators: 1: attachment id, 2: post type occupying it.
+#: includes/import.php:136
+msgid "Attachment id %1$s is taken by a %2$s on this site, so that image is renumbered and every reference to it is rewritten."
+msgstr ""
+
+#. translators: %d: attachment id in the package.
+#: includes/import.php:1491
+msgid "Image %d could not be created."
+msgstr ""
+
+#. translators: 1: duplicate attachment id, 2: id being kept, 3: what points at it.
+#: includes/import.php:1558
+msgid "Image %1$d is another copy of %2$d but is still referenced (%3$s), so its row was kept."
+msgstr ""
+
+#: includes/import.php:1578
+msgid "MATCHED BY FILE"
+msgstr ""
+
+#: includes/import.php:1580
+msgid "RENUMBERED"
+msgstr ""
+
+#. translators: %d: number of duplicate library rows merged into this one.
+#: includes/import.php:1584
+msgid "%d duplicate row(s) collapsed"
+msgstr ""
+
+#. translators: %d: number of stale WebP/AVIF sidecars removed.
+#: includes/import.php:1588
+msgid "%d stale WebP/AVIF dropped"
+msgstr ""
+
+#. translators: 1: id in the package, 2: id here, 3: number of files written.
+#: includes/import.php:1593
+msgid "Image %1$d to %2$d, %3$d file(s) written."
+msgstr ""
+
+#. translators: 1: content title, 2: post id on this site.
+#: includes/import.php:1622
+msgid "\"%1$s\" is already here as #%2$d and this site is set to skip it."
+msgstr ""
+
+#: includes/import.php:163
+msgid "with its parent"
+msgstr ""
+
+#. translators: %s: content title.
+#: includes/import.php:1656
+msgid "\"%s\" belongs to content that is not in this package and is not on this site, so it arrived without its parent."
+msgstr ""
+
+#. translators: %s: content title.
+#: includes/import.php:1710
+msgid "\"%s\" could not be saved."
+msgstr ""
+
+#. translators: 1: first id skipped, 2: last id skipped, 3: how many.
+#: includes/import.php:176
+msgid "Taking the sending site's ids means %1$d to %2$d are never used on this site, %3$d in all. Change \"Id for content arriving for the first time\" if you would rather this site kept its own numbering."
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: includes/import.php:1776
+msgid "Taxonomy %s is not registered here, so its terms were skipped."
+msgstr ""
+
+#. translators: 1: taxonomy name, 2: comma separated term names.
+#: includes/import.php:1804
+msgid "%1$s not on this site were left off rather than created: %2$s."
+msgstr ""
+
+#. translators: 1: title, 2: new post id, 3: post id that was left alone.
+#: includes/import.php:1824
+msgid "\"%1$s\" added as draft #%2$d. #%3$d was left exactly as it was."
+msgstr ""
+
+#. translators: 1: title, 2: post id here, 3: number of custom fields.
+#: includes/import.php:1830
+msgid "\"%1$s\" saved as #%2$d with %3$d custom field(s)."
+msgstr ""
+
+#. translators: 1: content title, 2: comma separated term names.
+#: includes/import.php:189
+msgid "\"%1$s\" uses categories or tags this site does not have, and this site is set not to create them, so it arrives without: %2$s."
+msgstr ""
+
+#. translators: %s: post type name.
+#: includes/import.php:205
+msgid "The content type \"%s\" is not registered here. Whatever provides it must be active before you apply this."
+msgstr ""
+
+#. translators: 1: plugin name, 2: how many items in the package need it.
+#: includes/import.php:214
+msgid "%1$s is not active on this site, and %2$d item in this package was built with it. It will arrive intact, and will not render until %1$s is active here."
+msgid_plural "%1$s is not active on this site, and %2$d items in this package were built with it. They will arrive intact, and will not render until %1$s is active here."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/import.php:26
+msgid "This does not look like a CargoTide package: no readable manifest."
+msgstr ""
+
+#: includes/import.php:272
+msgid "refused, protected on this site"
+msgstr ""
+
+#: includes/import.php:275
+msgid "refused, not listed for any content type here"
+msgstr ""
+
+#: includes/import.php:278
+msgid "new"
+msgstr ""
+
+#: includes/import.php:281
+msgid "differs, will be overwritten"
+msgstr ""
+
+#. translators: 1: format found in the package, 2: format this site expects.
+#: includes/import.php:31
+msgid "Package format %1$s, this site expects %2$s. Update CargoTide on one side or the other."
+msgstr ""
+
+#: includes/import.php:40
+msgid "This package was built on this same site. Applying it is a round trip, which is useful only as a self test."
+msgstr ""
+
+#: includes/import.php:75
+msgid "left alone, nothing in this package is being written"
+msgstr ""
+
+#: includes/import.php:77
+msgid "missing from the package"
+msgstr ""
+
+#: includes/import.php:79
+msgid "new file"
+msgstr ""
+
+#: includes/import.php:81
+#: includes/import.php:280
+msgid "identical"
+msgstr ""
+
+#. translators: %d: post id on this site.
+#: includes/import.php:829
+msgid "skip, #%d is already here"
+msgstr ""
+
+#: includes/import.php:83
+msgid "differs, will be refreshed in place"
+msgstr ""
+
+#. translators: %d: post id on this site that is being left alone.
+#: includes/import.php:833
+msgid "add as a new draft, leaving #%d alone"
+msgstr ""
+
+#. translators: %d: post id on this site.
+#: includes/import.php:837
+msgid "update #%d"
+msgstr ""
+
+#. translators: %d: post id it will be created with.
+#: includes/import.php:841
+msgid "create as #%d"
+msgstr ""
+
+#: includes/import.php:845
+msgid "pushed here before"
+msgstr ""
+
+#: includes/import.php:847
+msgid "same type and address"
+msgstr ""
+
+#: includes/import.php:849
+msgid "nothing like it here"
+msgstr ""
+
+#. translators: %s: a post status, such as Published.
+#. translators: %s: a url path, such as /pricing/.
+#. translators: %s: a date.
+#: includes/import.php:855
+#: includes/import.php:897
+#: includes/import.php:919
+msgid "%s, unchanged"
+msgstr ""
+
+#. translators: %s: a post status, such as Draft.
+#: includes/import.php:859
+msgid "%s, set deliberately by the sending site"
+msgstr ""
+
+#. translators: %s: a post status, such as Published.
+#. translators: %s: a url path, such as /plans/.
+#. translators: %s: a date.
+#: includes/import.php:863
+#: includes/import.php:901
+#: includes/import.php:923
+msgid "%s, taken from the sending site"
+msgstr ""
+
+#. translators: %d: post id on this site.
+#: includes/import.php:875
+msgid "%d, already here"
+msgstr ""
+
+#. translators: %d: the id this site will use instead.
+#: includes/import.php:883
+msgid "%d, the sending site's id is taken here"
+msgstr ""
+
+#. translators: %s: a url path.
+#: includes/import.php:905
+msgid "%s, new here"
+msgstr ""
+
+#. translators: %d: attachment id, the same on both sites.
+#: includes/import.php:92
+msgid "%d, already this attachment"
+msgstr ""
+
+#. translators: %s: a date.
+#: includes/import.php:927
+msgid "%s, dated on arrival"
+msgstr ""
+
+#. translators: 1: attachment id on this site, 2: attachment id on the sending site.
+#: includes/import.php:95
+msgid "%1$d, this site already holds this file under its own id, not %2$d"
+msgstr ""
+
+#: includes/package.php:153
+msgid "Could not create the zip file."
+msgstr ""
+
+#. translators: %s: error message from the zip library.
+#: includes/package.php:170
+msgid "Zip failed: %s"
+msgstr ""
+
+#: includes/package.php:200
+msgid "Nothing to package."
+msgstr ""
+
+#. translators: 1: how many items, 2: how many images.
+#: includes/package.php:287
+msgid "Built a package: %1$s, %2$s."
+msgstr ""
+
+#. translators: %d: how many content items are in the package.
+#: includes/package.php:290
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: how many images are in the package.
+#: includes/package.php:295
+msgid "%d image"
+msgid_plural "%d images"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: formatted active install count, for example "1,000".
+#: includes/plugins-tab.php:213
+msgid "%s+ active installs"
+msgstr ""
+
+#: includes/plugins-tab.php:226
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/plugins-tab.php:226
+msgid "View plugin"
+msgstr ""
+
+#: includes/plugins-tab.php:239
+msgid "More plugins from ShoreZella"
+msgstr ""
+
+#: includes/plugins-tab.php:241
+msgid "The other tools we make. This list updates itself as we release new ones."
+msgstr ""
+
+#: includes/plugins-tab.php:251
+msgid "Premium add-ons"
+msgstr ""
+
+#: includes/plugins-tab.php:258
+msgid "The plugin list could not be loaded just now. Zella will try again shortly, or open shorezella.com to see everything."
+msgstr ""
+
+#: includes/plugins-tab.php:97
+msgid "CargoTide Pro"
+msgstr ""
+
+#: includes/plugins-tab.php:98
+msgid "Pull as well as push, conflict detection, push history with one-click undo, automatic sync, saved push profiles and WP-CLI."
+msgstr ""
+
+#: includes/push-actions.php:103
+#: includes/settings-callbacks.php:57
+msgid "Push to a site"
+msgstr ""
+
+#: includes/push-actions.php:135
+msgid "Push to another site"
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/push-actions.php:81
+msgid "Push \"%s\" to another site"
+msgstr ""
+
+#: includes/push-actions.php:82
+msgid "Push to site"
+msgstr ""
+
+#. translators: %d: number of image files.
+#: includes/push-page.php:149
+msgid "%d image file was missing from this site and could not be packaged."
+msgid_plural "%d image files were missing from this site and could not be packaged."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/push-page.php:162
+msgid "Nothing to send. Pick a package, or start from a piece of content."
+msgstr ""
+
+#: includes/push-page.php:193
+msgid "This push has expired. Start it again."
+msgstr ""
+
+#. translators: 1: site name, 2: site address.
+#: includes/push-page.php:256
+msgid "This is what applying the package would do to %1$s (%2$s). Nothing has changed there yet."
+msgstr ""
+
+#: includes/push-page.php:270
+msgid "the other site"
+msgstr ""
+
+#: includes/push-page.php:273
+#: includes/settings-page.php:763
+msgid "Content"
+msgstr ""
+
+#: includes/push-page.php:274
+#: includes/settings-page.php:408
+#: includes/settings-page.php:765
+msgid "Images"
+msgstr ""
+
+#: includes/push-page.php:275
+#: includes/settings-callbacks.php:59
+msgid "Settings"
+msgstr ""
+
+#: includes/push-page.php:29
+msgid "You are not allowed to push content."
+msgstr ""
+
+#. translators: %s: site label.
+#: includes/push-page.php:306
+msgid "Applied on %s."
+msgstr ""
+
+#: includes/push-page.php:322
+msgid "Open the site"
+msgstr ""
+
+#: includes/push-page.php:35
+#: includes/push-page.php:372
+msgid "No such connection."
+msgstr ""
+
+#: includes/push-page.php:359
+msgid "Connection saved. Test it before you rely on it."
+msgstr ""
+
+#: includes/push-page.php:365
+msgid "Site removed. The credential was deleted with it."
+msgstr ""
+
+#. translators: 1: site name, 2: WordPress version, 3: how the request was authenticated.
+#: includes/push-page.php:379
+msgid "Connected to %1$s, WordPress %2$s, authenticated by %3$s."
+msgstr ""
+
+#: includes/push-page.php:397
+msgid "Push content to another site"
+msgstr ""
+
+#: includes/push-page.php:40
+msgid "Bad transfer id."
+msgstr ""
+
+#: includes/push-page.php:403
+msgid "Save a site below, just once. After that every post, page and product gets a \"Push to site\" link when you hover it."
+msgstr ""
+
+#: includes/push-page.php:405
+msgid "Nothing selected. Hover any post, page or product and click \"Push to site\", or tick several and use the \"Push to a site\" bulk action."
+msgstr ""
+
+#: includes/push-page.php:410
+msgid "Sending this:"
+msgid_plural "Sending these:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/push-page.php:423
+msgid "Every image each one uses travels with it. The package is built when you press the button."
+msgstr ""
+
+#: includes/push-page.php:430
+#: includes/settings-page.php:691
+msgid "Package"
+msgstr ""
+
+#: includes/push-page.php:432
+msgid "Select a package that you have already built on the Export tab. If this list is empty, open that tab and build one first."
+msgstr ""
+
+#: includes/push-page.php:433
+msgid "To send a single page without building a package first, hover over it in your Pages list and click \"Push to site\"."
+msgstr ""
+
+#: includes/push-page.php:434
+msgid "Example: cargotide-page-pricing-20261008-101500"
+msgstr ""
+
+#: includes/push-page.php:448
+msgid "Send it to"
+msgstr ""
+
+#: includes/push-page.php:450
+msgid "Choose which of your saved sites will receive this package."
+msgstr ""
+
+#: includes/push-page.php:451
+msgid "The receiving site unpacks the file and shows you a list of everything it would change. Nothing is saved there until you have reviewed that list and clicked Apply."
+msgstr ""
+
+#: includes/push-page.php:452
+msgid "Example: send from your staging site to your live site, review the list, then apply it."
+msgstr ""
+
+#: includes/push-page.php:468
+msgid "Upload and show me the dry run"
+msgstr ""
+
+#: includes/push-page.php:485
+msgid "Sites you can push to"
+msgstr ""
+
+#: includes/push-page.php:489
+#: includes/push-page.php:556
+msgid "Name"
+msgstr ""
+
+#: includes/push-page.php:490
+#: includes/push-page.php:564
+#: includes/settings-page.php:820
+msgid "Address"
+msgstr ""
+
+#: includes/push-page.php:491
+msgid "Signs in as"
+msgstr ""
+
+#: includes/push-page.php:492
+msgid "Credential"
+msgstr ""
+
+#: includes/push-page.php:493
+#: includes/settings-page.php:579
+#: includes/settings-page.php:694
+msgid "Actions"
+msgstr ""
+
+#: includes/push-page.php:498
+msgid "pairing key"
+msgstr ""
+
+#: includes/push-page.php:506
+msgid "Test"
+msgstr ""
+
+#: includes/push-page.php:510
+msgid "Remove"
+msgstr ""
+
+#: includes/push-page.php:538
+msgid "You can push to the sites listed above. Adding or removing a site is done by an administrator."
+msgstr ""
+
+#: includes/push-page.php:544
+#: includes/settings-callbacks.php:326
+msgid "Add a site"
+msgstr ""
+
+#: includes/push-page.php:551
+msgid "This is the site you publish TO. CargoTide is built for working on a staging or local copy and sending finished content to the live site."
+msgstr ""
+
+#: includes/push-page.php:558
+msgid "A label for your own reference, so that you can tell your saved sites apart. It is not used for anything else."
+msgstr ""
+
+#: includes/push-page.php:559
+msgid "Example: Live site, Client staging, or Agency demo"
+msgstr ""
+
+#: includes/push-page.php:561
+msgid "Live site"
+msgstr ""
+
+#: includes/push-page.php:566
+msgid "The web address of the site you are sending to, exactly as you would type it into a browser."
+msgstr ""
+
+#: includes/push-page.php:567
+msgid "CargoTide must also be installed on that site, with \"Let another site push content here\" turned on in its Settings tab."
+msgstr ""
+
+#: includes/push-page.php:568
+msgid "Example: https://www.example.com"
+msgstr ""
+
+#: includes/push-page.php:573
+msgid "Sign in with"
+msgstr ""
+
+#: includes/push-page.php:575
+msgid "How this site proves its identity to the site you are sending to. You create the credential on the receiving site, and you can revoke it there at any time."
+msgstr ""
+
+#: includes/push-page.php:576
+msgid "An application password is WordPress's own feature and is the correct choice in almost every case. Choose a pairing key only if application passwords are rejected, which happens on a small number of hosts."
+msgstr ""
+
+#: includes/push-page.php:577
+msgid "Example: on most hosts, choose \"An application password\"."
+msgstr ""
+
+#: includes/push-page.php:582
+msgid "An application password (recommended)"
+msgstr ""
+
+#: includes/push-page.php:583
+msgid "A CargoTide pairing key"
+msgstr ""
+
+#: includes/push-page.php:591
+msgid "Create it on the other site: Users, then Profile, then Application Passwords. Paste it below."
+msgstr ""
+
+#: includes/push-page.php:592
+msgid "Generate it on the other site: Tools, then CargoTide, then Settings, then \"Generate a pairing key\". It is shown there for 15 minutes. Paste it below. Nothing is generated on this site."
+msgstr ""
+
+#: includes/push-page.php:598
+msgid "Username there"
+msgstr ""
+
+#: includes/push-page.php:600
+msgid "The login name of the account that you created the application password for, on the receiving site. Enter it exactly as it appears there, including capitalization."
+msgstr ""
+
+#: includes/push-page.php:601
+msgid "Example: if you sign in to that site as editor_jane, enter editor_jane"
+msgstr ""
+
+#: includes/push-page.php:610
+msgid "Application password"
+msgstr ""
+
+#: includes/push-page.php:611
+#: includes/settings-page.php:1074
+#: includes/settings-page.php:1160
+msgid "Pairing key"
+msgstr ""
+
+#: includes/push-page.php:614
+msgid "Paste the application password or pairing key here. It is stored encrypted and is never displayed again, so keep your own copy until you have confirmed that the connection works."
+msgstr ""
+
+#: includes/push-page.php:615
+msgid "To keep it out of the database entirely, define it in wp-config.php and enter the constant name here instead."
+msgstr ""
+
+#: includes/push-page.php:616
+msgid "Example: constant:CARGOTIDE_LIVE_KEY"
+msgstr ""
+
+#: includes/push-page.php:622
+msgid "abcd efgh ijkl mnop qrst uvwx"
+msgstr ""
+
+#: includes/push-page.php:623
+msgid "64 letters and numbers, from the other site"
+msgstr ""
+
+#: includes/push-page.php:628
+msgid "Save connection"
+msgstr ""
+
+#: includes/receive.php:147
+msgid "Not found."
+msgstr ""
+
+#: includes/receive.php:154
+msgid "Too many failed attempts. Try again later."
+msgstr ""
+
+#: includes/receive.php:167
+msgid "That account is not allowed to push content to this site."
+msgstr ""
+
+#: includes/receive.php:186
+msgid "Sign in with an application password, or send a valid pairing key."
+msgstr ""
+
+#: includes/receive.php:233
+msgid "This site does not accept pushes from that address."
+msgstr ""
+
+#: includes/receive.php:320
+msgid "Bad transfer description."
+msgstr ""
+
+#: includes/receive.php:323
+msgid "Bad checksum."
+msgstr ""
+
+#. translators: 1: package size, 2: allowed size.
+#: includes/receive.php:331
+msgid "That package is %1$s. This site accepts up to %2$s."
+msgstr ""
+
+#: includes/receive.php:390
+msgid "Chunk out of range."
+msgstr ""
+
+#: includes/receive.php:395
+msgid "Empty chunk."
+msgstr ""
+
+#: includes/receive.php:398
+msgid "Chunk too large."
+msgstr ""
+
+#: includes/receive.php:405
+msgid "Could not write that chunk to disk."
+msgstr ""
+
+#. translators: 1: chunks received, 2: chunks expected.
+#: includes/receive.php:436
+msgid "Only %1$d of %2$d chunks arrived."
+msgstr ""
+
+#: includes/receive.php:452
+#: includes/receive.php:462
+msgid "Could not assemble the package."
+msgstr ""
+
+#: includes/receive.php:458
+msgid "A chunk went missing during assembly."
+msgstr ""
+
+#: includes/receive.php:476
+msgid "The package did not survive the trip: its checksum does not match. Nothing was imported. Push it again."
+msgstr ""
+
+#: includes/receive.php:493
+#: includes/settings-page.php:944
+msgid "That zip is not a CargoTide package: it has no manifest."
+msgstr ""
+
+#: includes/receive.php:520
+msgid "That transfer has already been applied."
+msgstr ""
+
+#: includes/receive.php:528
+msgid "Ask for the dry run before applying. Nothing has been extracted yet."
+msgstr ""
+
+#: includes/receive.php:580
+msgid "No such transfer."
+msgstr ""
+
+#: includes/receive.php:586
+msgid "That transfer has expired or was never opened. Start the push again."
+msgstr ""
+
+#. translators: %s: PHP constant name.
+#: includes/remote.php:111
+msgid "read from the %s constant in wp-config.php"
+msgstr ""
+
+#: includes/remote.php:114
+msgid "stored unencrypted, this site has no libsodium"
+msgstr ""
+
+#: includes/remote.php:117
+msgid "unreadable, re-enter it"
+msgstr ""
+
+#: includes/remote.php:119
+msgid "encrypted with this site's salts"
+msgstr ""
+
+#: includes/remote.php:201
+msgid "That does not look like a site address."
+msgstr ""
+
+#: includes/remote.php:206
+msgid "Use https. An application password sent over plain http is readable by anything between the two sites."
+msgstr ""
+
+#: includes/remote.php:213
+msgid "An application password needs the username it belongs to."
+msgstr ""
+
+#: includes/remote.php:226
+msgid "Enter the application password or pairing key."
+msgstr ""
+
+#: includes/remote.php:232
+msgid "That is not a valid PHP constant name."
+msgstr ""
+
+#. translators: %s: constant name.
+#: includes/remote.php:236
+msgid "%s is not defined in wp-config.php on this site."
+msgstr ""
+
+#: includes/remote.php:259
+msgid "Saved a new site."
+msgstr ""
+
+#: includes/remote.php:259
+msgid "Updated a saved site."
+msgstr ""
+
+#: includes/remote.php:281
+msgid "Removed a saved site."
+msgstr ""
+
+#: includes/remote.php:406
+msgid "This connection has no readable credential. Open it and enter one again."
+msgstr ""
+
+#. translators: %s: transport error.
+#: includes/remote.php:453
+msgid "Could not reach the site: %s"
+msgstr ""
+
+#: includes/remote.php:488
+msgid "The site refused that username and application password. Check the username, and create a fresh application password on the far site; they cannot be read back after they are shown."
+msgstr ""
+
+#: includes/remote.php:489
+msgid "The site refused that pairing key. Generate a fresh one on the far site, under Settings, and copy it in here while it is on screen."
+msgstr ""
+
+#: includes/remote.php:491
+msgid "That account reached the site but is not allowed to import content there."
+msgstr ""
+
+#: includes/remote.php:493
+msgid "No CargoTide endpoint at that address. Install and activate CargoTide on the far site, and switch on \"Let another site push content here\" in its Settings."
+msgstr ""
+
+#: includes/remote.php:495
+msgid "The far site rejected the upload as too large."
+msgstr ""
+
+#: includes/remote.php:497
+msgid "The far site is refusing new attempts for a while after repeated failures. Wait a few minutes."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: message from the far site.
+#: includes/remote.php:500
+msgid "The site answered %1$d. %2$s"
+msgstr ""
+
+#. translators: 1: format on the far site, 2: format here.
+#: includes/remote.php:517
+msgid "That site speaks package format %1$s and this one speaks %2$s. Update CargoTide on the older side before pushing."
+msgstr ""
+
+#: includes/remote.php:539
+msgid "That package is no longer on disk. Build it again."
+msgstr ""
+
+#: includes/remote.php:583
+msgid "Could not read the package."
+msgstr ""
+
+#: includes/remote.php:594
+msgid "Read past the end of the package."
+msgstr ""
+
+#: includes/settings-callbacks.php:316
+msgid "Sending"
+msgstr ""
+
+#. translators: %d: how many sites have been saved.
+#: includes/settings-callbacks.php:320
+msgid "%d site saved"
+msgid_plural "%d sites saved"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/settings-callbacks.php:323
+msgid "no site saved yet"
+msgstr ""
+
+#: includes/settings-callbacks.php:329
+msgid "Receiving"
+msgstr ""
+
+#: includes/settings-callbacks.php:331
+msgid "on, this site accepts pushes"
+msgstr ""
+
+#: includes/settings-callbacks.php:332
+msgid "off, nothing can push here"
+msgstr ""
+
+#: includes/settings-callbacks.php:337
+msgid "Turn it on"
+msgstr ""
+
+#: includes/settings-callbacks.php:393
+msgid "CargoTide has two ends. The site you push to needs it installed as well, with \"Let another site push content here\" turned on over there."
+msgstr ""
+
+#: includes/settings-callbacks.php:410
+msgid "Bring a live page back to local to work on it."
+msgstr ""
+
+#: includes/settings-callbacks.php:410
+msgid "Pull, not just push"
+msgstr ""
+
+#: includes/settings-callbacks.php:411
+msgid "Conflict detection"
+msgstr ""
+
+#: includes/settings-callbacks.php:411
+msgid "Warns when the target was edited after your last push, instead of overwriting it."
+msgstr ""
+
+#: includes/settings-callbacks.php:412
+msgid "Push history and undo"
+msgstr ""
+
+#: includes/settings-callbacks.php:412
+msgid "See every push, and roll one back on the receiving site in one click."
+msgstr ""
+
+#: includes/settings-callbacks.php:413
+msgid "Push profiles"
+msgstr ""
+
+#: includes/settings-callbacks.php:413
+msgid "Saved rules: exclude fields, force draft status, remap terms, rewrite URLs."
+msgstr ""
+
+#: includes/settings-callbacks.php:414
+msgid "Automatic sync"
+msgstr ""
+
+#: includes/settings-callbacks.php:414
+msgid "Publish here and it goes to the site you chose, with nobody pressing anything."
+msgstr ""
+
+#: includes/settings-callbacks.php:415
+msgid "Bulk push"
+msgstr ""
+
+#: includes/settings-callbacks.php:415
+msgid "Send a whole content type, in a queue that survives a timeout and a closed tab."
+msgstr ""
+
+#: includes/settings-callbacks.php:416
+msgid "An editor can be given staging and never live."
+msgstr ""
+
+#: includes/settings-callbacks.php:416
+msgid "Role-based targets"
+msgstr ""
+
+#: includes/settings-callbacks.php:417
+msgid "WP-CLI"
+msgstr ""
+
+#: includes/settings-callbacks.php:417
+msgid "wp cargotide push --to=live --id=123, for deploy pipelines."
+msgstr ""
+
+#: includes/settings-callbacks.php:449
+msgid "Dismiss"
+msgstr ""
+
+#: includes/settings-callbacks.php:453
+msgid "Moving content to more than one site?"
+msgstr ""
+
+#: includes/settings-callbacks.php:457
+msgid "These are in CargoTide Pro. Images, the dry run, the rollback snapshot and your first connection stay free, and always will."
+msgstr ""
+
+#: includes/settings-callbacks.php:475
+msgid "Upgrade to CargoTide Pro"
+msgstr ""
+
+#: includes/settings-callbacks.php:484
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/settings-callbacks.php:56
+#: includes/settings-page.php:339
+#: includes/settings-page.php:373
+msgid "Export from this site"
+msgstr ""
+
+#: includes/settings-callbacks.php:58
+#: includes/settings-page.php:639
+msgid "Import a package"
+msgstr ""
+
+#: includes/settings-callbacks.php:60
+msgid "Activity"
+msgstr ""
+
+#: includes/settings-callbacks.php:61
+msgid "Our plugins"
+msgstr ""
+
+#: includes/settings-page.php:100
+msgid "You are not allowed to download packages."
+msgstr ""
+
+#: includes/settings-page.php:1011
+msgid "Settings saved."
+msgstr ""
+
+#: includes/settings-page.php:1030
+msgid "Pairing key revoked. Any site holding it can no longer push here."
+msgstr ""
+
+#: includes/settings-page.php:1040
+msgid "Your account is not allowed to change what this site accepts, so nothing was saved."
+msgstr ""
+
+#: includes/settings-page.php:1044
+msgid "A new pairing key was generated. It is at the top of this page. Copy it now: this is the only time it can be shown."
+msgstr ""
+
+#: includes/settings-page.php:107
+msgid "No such package."
+msgstr ""
+
+#: includes/settings-page.php:1072
+msgid "Your pairing key. Paste it into the other site, under the connection you are adding there."
+msgstr ""
+
+#: includes/settings-page.php:1075
+msgid "Copy"
+msgstr ""
+
+#: includes/settings-page.php:1076
+msgid "Copy it now. Only a hash of it is kept, so this is the only time it can be shown. Leave this page without copying it and you will need to generate another, which is no trouble: generating one replaces the last."
+msgstr ""
+
+#: includes/settings-page.php:1102
+msgid "Receiving content from another site"
+msgstr ""
+
+#: includes/settings-page.php:1105
+msgid "Off by default. Switch this on only on the site you want to publish TO, and only if you push to it from somewhere else. It does nothing on the site you push from."
+msgstr ""
+
+#: includes/settings-page.php:1110
+msgid "Accept pushes"
+msgstr ""
+
+#: includes/settings-page.php:1112
+msgid "Allows another site to send content to this one."
+msgstr ""
+
+#: includes/settings-page.php:1113
+msgid "Turning this on does not expose your site. The sending site must still sign in with an application password or this site's pairing key, and anything that arrives waits for your approval before it is applied."
+msgstr ""
+
+#: includes/settings-page.php:1114
+msgid "Example: turn this on for your live site so that your staging site can publish to it."
+msgstr ""
+
+#: includes/settings-page.php:1116
+#: includes/settings-schema.php:133
+msgid "Let another site push content here"
+msgstr ""
+
+#: includes/settings-page.php:1134
+msgid "Only from"
+msgstr ""
+
+#: includes/settings-page.php:1137
+msgid "Optional. List the sites that you expect to receive content from, one address per line. Leave it blank to accept any site that signs in successfully."
+msgstr ""
+
+#: includes/settings-page.php:1138
+msgid "This is a safeguard against mistakes, such as pushing from the wrong site. It is not a security control, because the address can be faked."
+msgstr ""
+
+#: includes/settings-page.php:1139
+msgid "Example: https://staging.example.com"
+msgstr ""
+
+#: includes/settings-page.php:1146
+msgid "https://staging.example.com"
+msgstr ""
+
+#: includes/settings-page.php:1154
+msgid "Turn on Accept pushes to edit this. Nothing can reach this site until you do, so the list has nothing to filter."
+msgstr ""
+
+#: includes/settings-page.php:1163
+msgid "An alternative way for another site to sign in here, for the small number of hosts where application passwords do not work. Most sites never need one."
+msgstr ""
+
+#: includes/settings-page.php:1164
+msgid "Generate the key on this site and copy it, then enter it on the sending site when you add this site as a connection there."
+msgstr ""
+
+#: includes/settings-page.php:1165
+msgid "Example: generate it here, then paste it on your staging site under Push to a site, Add a site."
+msgstr ""
+
+#: includes/settings-page.php:1171
+msgid "Your new key is in the panel at the top of this page. Copy it before you leave."
+msgstr ""
+
+#: includes/settings-page.php:1178
+msgid "A pairing key exists. Only its hash is stored, so it cannot be shown again; generate a new one to replace it."
+msgstr ""
+
+#: includes/settings-page.php:1179
+msgid "No pairing key. You only need one if application passwords do not work on your host."
+msgstr ""
+
+#: includes/settings-page.php:1190
+msgid "Generate a new key"
+msgstr ""
+
+#: includes/settings-page.php:1190
+msgid "Generate a pairing key"
+msgstr ""
+
+#: includes/settings-page.php:1196
+msgid "Revoke the key"
+msgstr ""
+
+#: includes/settings-page.php:1220
+msgid "Content that arrives here"
+msgstr ""
+
+#: includes/settings-page.php:1223
+msgid "These decide what happens to content already on this site when the same content arrives again. They apply to anything applied here, whether another site pushed it or you uploaded a package yourself on the Import tab."
+msgstr ""
+
+#: includes/settings-page.php:1228
+#: includes/settings-schema.php:55
+msgid "When the content is already here"
+msgstr ""
+
+#: includes/settings-page.php:1230
+msgid "What should happen when content arrives that this site already has, for example a page you have pushed before."
+msgstr ""
+
+#: includes/settings-page.php:1231
+msgid "CargoTide works out that two pages are the same content either because it pushed this one here before, or because they are the same type and sit at the same web address. The dry run tells you which, for every item, before anything is written."
+msgstr ""
+
+#: includes/settings-page.php:1232
+msgid "Example: a staging site sends the About page every week. On \"Update it\" the live About page is refreshed in place and keeps its address. On \"Skip it\" it is never touched."
+msgstr ""
+
+#: includes/settings-page.php:1237
+#: includes/settings-schema.php:61
+msgid "Status after an update"
+msgstr ""
+
+#: includes/settings-page.php:1239
+msgid "Whether an update may change whether the content is published on this site."
+msgstr ""
+
+#: includes/settings-page.php:1240
+msgid "This only applies to content that is already here. Something arriving for the first time always keeps the status it was sent with, because there is nothing here to keep."
+msgstr ""
+
+#: includes/settings-page.php:1241
+msgid "Example: your live About page is published and the staging copy is still a draft. On \"Keep the status it already has here\" the live page stays published. On \"Use the status it was sent with\" it becomes a draft, and visitors get a 404 until you publish it again."
+msgstr ""
+
+#: includes/settings-page.php:1246
+#: includes/settings-schema.php:76
+msgid "Address after an update"
+msgstr ""
+
+#: includes/settings-page.php:1248
+msgid "Whether an update may change the web address of content already on this site."
+msgstr ""
+
+#: includes/settings-page.php:1249
+msgid "This is the same accident as the status rule above, one step further on. A page renamed here for a reason is renamed back by the next push, and its old address starts redirecting to the new one."
+msgstr ""
+
+#: includes/settings-page.php:1250
+msgid "Example: your live page sits at /pricing/ and somebody renamed the staging copy to /plans/. On \"Keep the address it has here\" the live page stays at /pricing/."
+msgstr ""
+
+#: includes/settings-page.php:1255
+#: includes/settings-schema.php:89
+msgid "Date after an update"
+msgstr ""
+
+#: includes/settings-page.php:1257
+msgid "Which date content carries once it has been updated."
+msgstr ""
+
+#: includes/settings-page.php:1258
+msgid "The date decides where a post sits in the blog, the feeds and the sitemap, so a staging copy drafted months ago can bury a page that is being republished today."
+msgstr ""
+
+#: includes/settings-page.php:1259
+msgid "This only applies to content already here. Something arriving for the first time keeps the date it was sent with, because there is nothing here to keep."
+msgstr ""
+
+#: includes/settings-page.php:1264
+#: includes/settings-schema.php:106
+msgid "Id for content arriving for the first time"
+msgstr ""
+
+#: includes/settings-page.php:1266
+msgid "Which id a page, post or other piece of content is given when it arrives here for the first time. Anything already here keeps the id it has."
+msgstr ""
+
+#: includes/settings-page.php:1267
+msgid "Nothing in CargoTide matches content by id, so this site can number its own content freely. Custom fields that name another post by id are repointed after everything has landed."
+msgstr ""
+
+#: includes/settings-page.php:1268
+msgid "Example: a page is 412 on the sending site and the next id here would be 3. On \"The next free id\" it is created as 3. On \"The same id\" it is created as 412 and this site never uses 3 to 411."
+msgstr ""
+
+#: includes/settings-page.php:1273
+#: includes/settings-schema.php:112
+msgid "Id for images arriving for the first time"
+msgstr ""
+
+#: includes/settings-page.php:1275
+msgid "Which id an image is given when it arrives here for the first time."
+msgstr ""
+
+#: includes/settings-page.php:1276
+msgid "An image id is embedded in page builder content. Keeping it means nothing has to be rewritten; renumbering means every reference to it is rewritten on arrival."
+msgstr ""
+
+#: includes/settings-page.php:1277
+msgid "An image already here is matched and refreshed in place, keeping the id it has."
+msgstr ""
+
+#: includes/settings-page.php:1282
+#: includes/settings-schema.php:125
+msgid "Categories and tags that are not here yet"
+msgstr ""
+
+#: includes/settings-page.php:1284
+msgid "What to do with a category, tag or other term the arriving content uses that this site does not have."
+msgstr ""
+
+#: includes/settings-page.php:1285
+msgid "A term already here is matched by its slug and reused either way, and a missing branch of a hierarchy is rebuilt in the right shape rather than flattened."
+msgstr ""
+
+#: includes/settings-page.php:1286
+msgid "Example: an agency pushing to a client site rarely wants the staging site's working categories created on the client's live site."
+msgstr ""
+
+#: includes/settings-page.php:1303
+msgid "What to list"
+msgstr ""
+
+#: includes/settings-page.php:1305
+msgid "Content types"
+msgstr ""
+
+#: includes/settings-page.php:1307
+msgid "Select which kinds of content you want to move between sites. Only the types you check are listed on the Export tab and receive a \"Push to site\" link when you hover over them."
+msgstr ""
+
+#: includes/settings-page.php:1308
+msgid "Leave every box unchecked to list all available types."
+msgstr ""
+
+#: includes/settings-page.php:1309
+msgid "Example: check Pages and Posts to keep products and orders out of the Export list."
+msgstr ""
+
+#: includes/settings-page.php:1326
+msgid "Site options that travel with content"
+msgstr ""
+
+#: includes/settings-page.php:1330
+#: includes/settings-schema.php:30
+msgid "Options each type needs"
+msgstr ""
+
+#: includes/settings-page.php:1332
+msgid "Most sites leave this blank."
+msgstr ""
+
+#: includes/settings-page.php:1333
+msgid "Some themes store part of a page's appearance in a site setting rather than on the page itself. Without that setting, the page arrives on the other site looking wrong. List those settings here, one content type per line."
+msgstr ""
+
+#: includes/settings-page.php:1334
+msgid "The receiving site must list the same names in its own copy of this field, otherwise it will refuse them."
+msgstr ""
+
+#: includes/settings-page.php:1335
+msgid "Example: page: my_theme_accent_color"
+msgstr ""
+
+#. translators: an example of the one-per-line format, shown inside the empty field.
+#: includes/settings-page.php:1339
+msgid "page: blogname, blogdescription\n"
+"post: my_theme_accent_colour"
+msgstr ""
+
+#: includes/settings-page.php:1344
+#: includes/settings-schema.php:35
+msgid "Options to never overwrite"
+msgstr ""
+
+#: includes/settings-page.php:1346
+msgid "Settings that this site always keeps, no matter what a package contains. Enter one name per line."
+msgstr ""
+
+#: includes/settings-page.php:1347
+msgid "Use it for anything that belongs only to this site, such as license keys, payment credentials, or a record of what has happened here."
+msgstr ""
+
+#: includes/settings-page.php:1348
+msgid "Example: edd_settings"
+msgstr ""
+
+#. translators: an example of the one-name-per-line format, shown inside the empty field.
+#: includes/settings-page.php:1352
+msgid "my_plugin_activity_log\n"
+"my_local_api_key"
+msgstr ""
+
+#: includes/settings-page.php:1357
+#: includes/settings-schema.php:40
+msgid "Extra custom fields to never copy"
+msgstr ""
+
+#: includes/settings-page.php:1359
+msgid "Custom fields that should never travel between sites. Enter one field name per line. Store sales and earnings figures are already protected."
+msgstr ""
+
+#: includes/settings-page.php:1360
+msgid "Use it for values that are only true on one site, such as a view counter or an ID cached from another service. A field listed here is also left untouched on the receiving site, rather than being replaced by the package."
+msgstr ""
+
+#: includes/settings-page.php:1361
+msgid "Example: _my_view_counter"
+msgstr ""
+
+#. translators: an example of the one-key-per-line format, shown inside the empty field.
+#: includes/settings-page.php:1365
+msgid "_my_view_counter\n"
+"_my_local_cache"
+msgstr ""
+
+#: includes/settings-page.php:1373
+msgid "Housekeeping"
+msgstr ""
+
+#: includes/settings-page.php:1375
+msgid "On delete"
+msgstr ""
+
+#: includes/settings-page.php:1377
+msgid "Off unless you turn it on. It tells CargoTide to remove its own settings and package files if you ever delete the plugin."
+msgstr ""
+
+#: includes/settings-page.php:1378
+msgid "Pages, posts, and images that it has already imported are never affected."
+msgstr ""
+
+#: includes/settings-page.php:1379
+msgid "Example: leave this off if you may reinstall CargoTide later and want to keep your saved sites."
+msgstr ""
+
+#: includes/settings-page.php:1384
+msgid "Delete this plugin's own data on uninstall"
+msgstr ""
+
+#: includes/settings-page.php:1389
+msgid "Save settings"
+msgstr ""
+
+#: includes/settings-page.php:140
+#: includes/settings-page.php:316
+msgid "Nothing was ticked."
+msgstr ""
+
+#: includes/settings-page.php:212
+msgid "You are not allowed to use this tool."
+msgstr ""
+
+#: includes/settings-page.php:27
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings-page.php:333
+msgid "Package deleted."
+msgstr ""
+
+#: includes/settings-page.php:340
+msgid "No content types are listed. Open the Settings tab and pick at least one, or clear every box there to list them all."
+msgstr ""
+
+#: includes/settings-page.php:375
+msgid "Pick a content type, tick what you want, and build a package. It carries the full content plus every image the item uses, at every size, with alt text and media folders. Download it, then upload it on the other site under Import a package."
+msgstr ""
+
+#: includes/settings-page.php:395
+msgid "Nothing of this type yet. Zella has the hold ready for when there is."
+msgstr ""
+
+#: includes/settings-page.php:403
+msgid "Select all"
+msgstr ""
+
+#: includes/settings-page.php:404
+#: includes/settings-page.php:817
+msgid "Title"
+msgstr ""
+
+#: includes/settings-page.php:405
+msgid "Slug"
+msgstr ""
+
+#: includes/settings-page.php:406
+#: includes/settings-page.php:693
+msgid "Status"
+msgstr ""
+
+#: includes/settings-page.php:407
+msgid "Last changed"
+msgstr ""
+
+#. translators: %s: content title.
+#: includes/settings-page.php:418
+msgid "Select %s"
+msgstr ""
+
+#. translators: %d: number of extra rows, for example product variations.
+#: includes/settings-page.php:430
+msgid "+%d variation"
+msgid_plural "+%d variations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/settings-page.php:456
+msgid "Build package from selected"
+msgstr ""
+
+#: includes/settings-page.php:463
+msgid "Push selected to a site"
+msgstr ""
+
+#: includes/settings-page.php:489
+msgid "Previous"
+msgstr ""
+
+#: includes/settings-page.php:490
+msgid "Next"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages, 3: total number of items.
+#: includes/settings-page.php:502
+msgid "Page %1$d of %2$d, %3$d items"
+msgstr ""
+
+#: includes/settings-page.php:518
+msgid "Package built."
+msgstr ""
+
+#. translators: 1: number of items, 2: number of images, 3: formatted file size.
+#: includes/settings-page.php:521
+msgid "%1$d item(s), %2$d image(s), %3$s of files."
+msgstr ""
+
+#: includes/settings-page.php:527
+msgid "Download the zip"
+msgstr ""
+
+#. translators: %d: number of files.
+#: includes/settings-page.php:532
+msgid "%d file(s) are referenced but missing from this site:"
+msgstr ""
+
+#: includes/settings-page.php:571
+msgid "Built packages"
+msgstr ""
+
+#: includes/settings-page.php:573
+msgid "Packages built here, newest first. They are a few megabytes each, so delete one once it has been uploaded on the other side."
+msgstr ""
+
+#: includes/settings-page.php:576
+#: includes/settings-page.php:830
+msgid "File"
+msgstr ""
+
+#: includes/settings-page.php:577
+msgid "Size"
+msgstr ""
+
+#: includes/settings-page.php:578
+msgid "Built"
+msgstr ""
+
+#: includes/settings-page.php:591
+msgid "Download"
+msgstr ""
+
+#: includes/settings-page.php:641
+msgid "Upload a package built on the other site, read the dry run, then apply it. The dry run is produced by the same code that does the work, so it cannot disagree with the result."
+msgstr ""
+
+#: includes/settings-page.php:649
+msgid "Package file"
+msgstr ""
+
+#: includes/settings-page.php:651
+msgid "Select a .zip file that CargoTide created on another site."
+msgstr ""
+
+#: includes/settings-page.php:652
+msgid "The file is verified first, and you will see a full list of what would change before anything is saved. It is never added to your Media library."
+msgstr ""
+
+#: includes/settings-page.php:653
+msgid "Example: cargotide-page-pricing-20261008-101500.zip"
+msgstr ""
+
+#: includes/settings-page.php:657
+msgid "Upload package"
+msgstr ""
+
+#: includes/settings-page.php:681
+#: includes/settings-page.php:689
+msgid "Uploaded packages"
+msgstr ""
+
+#: includes/settings-page.php:682
+msgid "Nothing uploaded yet. Zella is standing by at the dock."
+msgstr ""
+
+#: includes/settings-page.php:692
+msgid "Uploaded"
+msgstr ""
+
+#: includes/settings-page.php:707
+msgid "Dry run shown below"
+msgstr ""
+
+#: includes/settings-page.php:713
+msgid "Read the dry run"
+msgstr ""
+
+#: includes/settings-page.php:720
+msgid "Result"
+msgstr ""
+
+#. translators: %s: package folder name.
+#: includes/settings-page.php:747
+msgid "Dry run: %s"
+msgstr ""
+
+#: includes/settings-page.php:75
+msgid "Tools"
+msgstr ""
+
+#. translators: 1: site address, 2: date it was built.
+#: includes/settings-page.php:753
+msgid "Built on %1$s at %2$s. Nothing on this site has changed yet."
+msgstr ""
+
+#: includes/settings-page.php:76
+#: includes/settings-page.php:84
+msgid "CargoTide"
+msgstr ""
+
+#: includes/settings-page.php:767
+msgid "Options"
+msgstr ""
+
+#: includes/settings-page.php:804
+#: includes/settings-page.php:809
+msgid "Id on this site"
+msgstr ""
+
+#. translators: %s: the destination site's name.
+#: includes/settings-page.php:806
+msgid "Id on %s"
+msgstr ""
+
+#: includes/settings-page.php:808
+msgid "Id in the package"
+msgstr ""
+
+#: includes/settings-page.php:816
+msgid "Type"
+msgstr ""
+
+#: includes/settings-page.php:819
+msgid "Why"
+msgstr ""
+
+#: includes/settings-page.php:821
+msgid "Status afterwards"
+msgstr ""
+
+#: includes/settings-page.php:822
+msgid "Date"
+msgstr ""
+
+#: includes/settings-page.php:823
+msgid "Carried"
+msgstr ""
+
+#: includes/settings-page.php:824
+msgid "Custom fields"
+msgstr ""
+
+#: includes/settings-page.php:83
+#: includes/settings-page.php:223
+msgid "CargoTide - Copy WordPress Page to Another Site"
+msgstr ""
+
+#: includes/settings-page.php:831
+msgid "Contents"
+msgstr ""
+
+#: includes/settings-page.php:835
+msgid "Option"
+msgstr ""
+
+#: includes/settings-page.php:836
+msgid "State"
+msgstr ""
+
+#: includes/settings-page.php:842
+msgid "Already here"
+msgstr ""
+
+#: includes/settings-page.php:899
+msgid "No file chosen."
+msgstr ""
+
+#: includes/settings-page.php:905
+msgid "That is not a .zip file."
+msgstr ""
+
+#: includes/settings-page.php:928
+msgid "Could not save the upload."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/settings-page.php:939
+msgid "Unzip failed: %s"
+msgstr ""
+
+#. translators: %s: folder name.
+#: includes/settings-page.php:949
+msgid "Uploaded and extracted to %s. The dry run is below."
+msgstr ""
+
+#: includes/settings-schema.php:138
+msgid "Only accept pushes from these sites"
+msgstr ""
+
+#: includes/settings-schema.php:143
+msgid "Saved connections"
+msgstr ""
+
+#: includes/settings-schema.php:148
+msgid "Activity log"
+msgstr ""
+
+#: includes/settings-schema.php:153
+msgid "Pairing key hash"
+msgstr ""
+
+#: includes/settings-schema.php:159
+msgid "Delete this plugin's settings when it is deleted"
+msgstr ""
+
+#: includes/settings-schema.php:175
+msgid "Update it, keeping its address"
+msgstr ""
+
+#: includes/settings-schema.php:176
+msgid "The usual choice. The arriving version replaces what is here, at the same web address, with no second copy."
+msgstr ""
+
+#: includes/settings-schema.php:179
+msgid "Add it as a new draft and leave what is here alone"
+msgstr ""
+
+#: includes/settings-schema.php:180
+msgid "Nothing already on this site is changed. You get a draft to compare against it, and you decide what to do next. Every push adds another one."
+msgstr ""
+
+#: includes/settings-schema.php:183
+msgid "Skip it"
+msgstr ""
+
+#: includes/settings-schema.php:184
+msgid "Anything already here is left untouched, images included. Only content this site has never seen is added."
+msgstr ""
+
+#: includes/settings-schema.php:197
+msgid "Keep the status it already has here"
+msgstr ""
+
+#: includes/settings-schema.php:198
+msgid "A published page stays published, even if the version being sent is still a draft. Content arriving for the first time is unaffected and keeps the status it was sent with."
+msgstr ""
+
+#: includes/settings-schema.php:201
+msgid "Use the status it was sent with"
+msgstr ""
+
+#: includes/settings-schema.php:202
+msgid "The sending site decides. A draft there becomes a draft here, which unpublishes the page until you publish it again."
+msgstr ""
+
+#: includes/settings-schema.php:215
+msgid "Keep the address it has here"
+msgstr ""
+
+#: includes/settings-schema.php:216
+msgid "The counterpart of the status rule above. A page that has been live at one address stays at it, whatever the sending site calls it now."
+msgstr ""
+
+#: includes/settings-schema.php:219
+msgid "Use the address it was sent with"
+msgstr ""
+
+#: includes/settings-schema.php:220
+msgid "The sending site decides. The page here moves to the new address, and WordPress redirects the old one to it."
+msgstr ""
+
+#: includes/settings-schema.php:233
+msgid "Keep the date it has here"
+msgstr ""
+
+#: includes/settings-schema.php:234
+msgid "The page keeps the date it was published on, so an edit pushed from another site does not move it in the blog, the feeds or the sitemap."
+msgstr ""
+
+#: includes/settings-schema.php:237
+msgid "Use the date it was sent with"
+msgstr ""
+
+#: includes/settings-schema.php:238
+msgid "The sending site decides. Useful when the sending site is where the editorial calendar lives."
+msgstr ""
+
+#: includes/settings-schema.php:241
+msgid "Set it to the moment it arrives"
+msgstr ""
+
+#: includes/settings-schema.php:242
+msgid "The content is dated the push. Useful on a site where an update is meant to read as fresh."
+msgstr ""
+
+#: includes/settings-schema.php:25
+msgid "Content types to list"
+msgstr ""
+
+#: includes/settings-schema.php:257
+#: includes/settings-schema.php:269
+msgid "The next free id on this site"
+msgstr ""
+
+#: includes/settings-schema.php:258
+msgid "This site numbers its own images. Everything that refers to an image by id is rewritten on arrival."
+msgstr ""
+
+#: includes/settings-schema.php:261
+#: includes/settings-schema.php:273
+msgid "The same id it has on the sending site"
+msgstr ""
+
+#: includes/settings-schema.php:262
+msgid "Nothing has to be rewritten at all. An image id is embedded in page builder content, so this is the safer of the two. If that id is taken here, the next free one is used."
+msgstr ""
+
+#: includes/settings-schema.php:270
+msgid "Content arriving as 412 is created with the id this site would have given it anyway, exactly as if you had added it by hand, and nothing in this site's numbering is skipped."
+msgstr ""
+
+#: includes/settings-schema.php:274
+msgid "The two sites stay numbered identically, and this site never uses the ids in between. If that id is already taken here, the next free one is used instead."
+msgstr ""
+
+#: includes/settings-schema.php:287
+msgid "Create them here"
+msgstr ""
+
+#: includes/settings-schema.php:288
+msgid "The arriving content keeps every category and tag it had, and a missing branch of a hierarchy is rebuilt in the right shape."
+msgstr ""
+
+#: includes/settings-schema.php:291
+msgid "Only use the ones this site already has"
+msgstr ""
+
+#: includes/settings-schema.php:292
+msgid "Nothing new is created. The content arrives with the terms this site recognises, and the dry run lists the ones that will be left off."
+msgstr ""

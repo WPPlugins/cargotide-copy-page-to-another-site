@@ -1,0 +1,906 @@
+/* =============================================================================
+ * ShoreZella Admin Brand Kit  -  v1.1.1
+ * -----------------------------------------------------------------------------
+ * v1.1.x aligns the kit with the rendered Advanced Login Styler design:
+ *   - buttons 34px tall, label vertically centred (was a short, off-centre box);
+ *   - section h2 rendered as a filled page-tint box, not a bare underline;
+ *   - inactive nav tabs keep WordPress core's grey chip (no override), label navy;
+ *   - tooltip bubble has real inner padding, marker sits 20px from its field;
+ *   - disabled buttons stay a dimmed accent button (v1.1.1), not bare grey text,
+ *     so they keep the same size and alignment as active ones.
+ * Any plugin still on an older copy should re-sync this file.
+ *
+ * One shared stylesheet that gives every ShoreZella plugin the same admin look:
+ * the ocean title band, aqua buttons and tabs, navy headings, tooltips and
+ * form styling. Drop this file into a plugin, enqueue it on the plugin's own
+ * settings screen, and wrap that screen's markup in `.shorezella-admin`.
+ *
+ * HOW IT WORKS
+ *   1. All colours live as CSS custom properties (design tokens) in :root, so
+ *      the whole palette can be re-tuned from one place - change a token here
+ *      and every component follows.
+ *   2. Every component rule is scoped under `.shorezella-admin`, so this file
+ *      only ever paints inside your settings page and never leaks onto the rest
+ *      of wp-admin.
+ *
+ * USAGE  (see README.md for the full copy-paste snippet)
+ *   PHP : wp_enqueue_style('shorezella-admin', $url.'assets/css/shorezella-admin.css', [], '1.0.0');
+ *   HTML: <div class="wrap shorezella-admin"> ...your settings page... </div>
+ *
+ * Palette follows ShoreZella-Brand-Guide.md. The component rules below mirror
+ * the rendered admin design of the reference plugin (Advanced Login Styler) so a
+ * greenfield plugin that adopts `.shorezella-admin` looks identical to it.
+ * ========================================================================== */
+
+:root {
+    /* --- Brand palette ---------------------------------------------------- */
+    --shorezella-navy:         #0b2a44;  /* Deep Navy  - headings & label text  */
+    --shorezella-teal:         #16808e;  /* Ocean Teal - gradient start         */
+    --shorezella-azure:        #1e88c7;  /* Azure      - gradient middle        */
+    --shorezella-aqua:         #2db4c0;  /* Aqua       - gradient end           */
+    --shorezella-amber:        #f5a623;  /* Amber      - spice only, use rarely */
+
+    /* --- Interactive (the two you tune most often) ------------------------ */
+    --shorezella-accent:       #27a4c2;  /* buttons, active tab, tooltips, focus */
+    --shorezella-accent-hover: #18829a;  /* hover / pressed / darker accent      */
+
+    /* --- Surfaces & text ------------------------------------------------- */
+    --shorezella-page-bg:      #e9f2fb;  /* soft blue page tint behind the card  */
+    --shorezella-surface:      #ffffff;  /* cards / form background              */
+    --shorezella-heading:      var(--shorezella-navy);
+    --shorezella-on-accent:    #ffffff;  /* text on any accent-coloured fill     */
+    --shorezella-muted-border: #d5e3f0;  /* hairline dividers                    */
+
+    /* --- Derived tokens -------------------------------------------------- */
+    --shorezella-header-gradient: linear-gradient(90deg,
+        var(--shorezella-teal) 0%,
+        var(--shorezella-azure) 55%,
+        var(--shorezella-aqua) 100%);
+    --shorezella-focus-ring:  rgba(39, 164, 194, 0.45);   /* == accent @ 45%    */
+    --shorezella-card-shadow: 0 0 10px rgba(11, 42, 68, 0.10);
+    --shorezella-radius:      15px;
+    --shorezella-radius-sm:   5px;
+
+    /* How far in the control column starts when a "?" marker leads it: the marker's own
+       20px circle, its 1px border on each side, and the 20px it holds off its field.
+       Anything else in that cell has to start here too, or the cell has two left edges. */
+    --shorezella-tip-gutter:  42px;
+
+    /* --- Typography (loaded by the theme/site; safe fallbacks here) ------- */
+    --shorezella-font-display: 'Outfit', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    --shorezella-font-body:    'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* =============================================================================
+ * Page + card
+ * ========================================================================== */
+.shorezella-admin {
+    background-color: var(--shorezella-page-bg);
+    border: 1px solid var(--shorezella-accent);
+    box-shadow: 0 0 10px rgba(11, 42, 68, 0.12);
+    padding: 20px;
+    border-radius: var(--shorezella-radius);
+    font-family: var(--shorezella-font-body);
+}
+
+/* The ocean title band (place your plugin title in the page's <h1>). */
+.shorezella-admin h1 {
+    background: var(--shorezella-header-gradient);
+    color: var(--shorezella-on-accent);
+    font-family: var(--shorezella-font-display);
+    padding: 10px;
+    border-radius: var(--shorezella-radius);
+    text-align: center;
+    margin: 0 0 20px;
+
+    /* Three columns: breadcrumb, title, Documentation. The two side columns are 1fr, so they
+       are equal and the middle one is centred in the band, and `1fr` is `minmax(auto, 1fr)`,
+       so neither side is ever squeezed below its own content. The title column is `auto` and
+       therefore the one that gives: it wraps to a second line instead of running into either
+       neighbour. Pinning the sides absolutely over a centred title looked identical at full
+       width and collided as soon as the window narrowed, and the breakpoint that would have
+       cleared the longest title we ship was 1220px, which is most laptops.
+       The bare title text becomes an anonymous grid item, which is why it needs no wrapper.
+       If a build filters BOTH the breadcrumb and the link away the title stops being centred;
+       every screen we ship has both. */
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 16px;
+}
+
+/* White content cards - a WP <form> or any .shorezella-card block. */
+.shorezella-admin form,
+.shorezella-admin .shorezella-card {
+    background: var(--shorezella-surface);
+    padding: 20px;
+    border-radius: var(--shorezella-radius);
+    box-shadow: var(--shorezella-card-shadow);
+}
+
+/* Vertical rhythm between stacked cards. The rule above gives a card its padding, its
+   radius and its shadow but no outer margin, so two cards in a column TOUCH: one card's
+   shadow falls on the next card's white, and the only thing marking the join is the
+   radius pinching in at the sides, which reads as a rendering fault rather than a
+   boundary. A screen with one card never showed it; CargoTide's Push tab stacks three.
+   20px matches the gap the title band and the tab strip already carry, so the whole
+   column runs on one rhythm.
+
+   The child combinator is deliberate. `.shorezella-admin form` matches EVERY form on the
+   screen, including the inline ones nested inside a card (the Test/Remove buttons on a
+   connection row, a license activate row), and those must not be pushed around by a
+   margin meant for top-level blocks. Direct children of the wrap are the cards; anything
+   deeper is content. */
+.shorezella-admin > form,
+.shorezella-admin > .shorezella-card {
+    margin: 0 0 20px;
+}
+.shorezella-admin > form:last-child,
+.shorezella-admin > .shorezella-card:last-child {
+    margin-bottom: 0;
+}
+
+/* =============================================================================
+ * Documentation link  (in the title band, top right)
+ * Markup: <h1>Title <a class="shorezella-docs" href="..." target="_blank" rel="noopener">
+ *             <span class="dashicons dashicons-book-alt"></span>Documentation</a></h1>
+ *
+ * In the band rather than beside the tabs, so it sits in the same place on every screen we
+ * ship, including the ones with no tab strip, and so it never competes with the tab the
+ * person is actually using. The selector carries the h1 on purpose: `.shorezella-admin a`
+ * paints every link with the accent colour, which on this gradient would be teal on teal.
+ * ========================================================================== */
+.shorezella-admin h1 {
+    position: relative;
+}
+
+.shorezella-admin h1 a.shorezella-docs {
+    order: 1;
+    justify-self: end;
+    margin-right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Hover goes DARKER, not lighter: the first version lightened, white 30% over white 18%,
+   which left a white label on a near-white pill and measured LOWER contrast hovered than at
+   rest. It takes the same token the tabs hover with, so the screen has one hover colour
+   rather than one per control, and re-tuning the brand moves them together. The white border
+   stays, and is what keeps an opaque fill from sinking into the band it sits on. */
+.shorezella-admin h1 a.shorezella-docs:hover,
+.shorezella-admin h1 a.shorezella-docs:focus-visible {
+    background: var(--shorezella-accent-hover);
+    border-color: rgba(255, 255, 255, 0.75);
+    color: var(--shorezella-on-accent);
+}
+
+/* WordPress core paints `a:focus` with `box-shadow: 0 0 0 1.5px var(--wp-admin-theme-color)`,
+   which on the default scheme is #3858e9: a BLUE ring around a white pill on a teal band. It
+   is not a flash either, because this link opens in a new tab, so the original tab keeps the
+   focus and the ring stays until something else is clicked. Core's ring is replaced here by a
+   white one, and `:focus-visible` means a mouse click leaves no ring at all while a keyboard
+   tab still shows one. The transparent outline on `:focus` keeps the shape in Windows High
+   Contrast mode, which is the only reason core had one. */
+.shorezella-admin h1 a.shorezella-docs:focus {
+    box-shadow: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+.shorezella-admin h1 a.shorezella-docs:focus-visible {
+    outline-color: #fff;
+}
+
+.shorezella-admin h1 a.shorezella-docs .dashicons {
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+    line-height: 1;
+}
+
+/* One column below wp-admin's own mobile breakpoint, where three abreast leaves the title a
+   few characters wide. The crumb keeps `order: -1`, so stacked it reads path, title, link,
+   which is where a breadcrumb normally goes anyway. Above this width nothing needs a
+   breakpoint at all: the grid wraps the title rather than letting it reach either side. */
+@media screen and (max-width: 782px) {
+    .shorezella-admin h1 {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+    }
+
+    .shorezella-admin h1 .shorezella-crumb {
+        justify-self: center;
+        padding-left: 0;
+        white-space: normal;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .shorezella-admin h1 a.shorezella-docs {
+        justify-self: center;
+        margin-right: 0;
+    }
+}
+
+/* =============================================================================
+ * Breadcrumb
+ * Markup: inside the <h1>, after the title text and before the Documentation link.
+ *         <span class="shorezella-crumb">
+ *             <a href="tools.php">Tools</a>
+ *             <span aria-hidden="true">&rsaquo;</span>
+ *             <span class="shorezella-crumb-here" aria-current="page">CargoTide</span>
+ *         </span>
+ *
+ * In the band, pinned 22px from the left exactly as the Documentation link is pinned 22px
+ * from the right, so the band reads path / title / help and costs no extra height. wp-admin
+ * has no breadcrumb of its own, so this is ours alone: it says only where the screen lives in
+ * the menu, which is the one thing a plugin page cannot show by itself when it is registered
+ * with no parent.
+ *
+ * A <span>, not a <nav>: the <h1> is the positioning context (nothing else tracks the band
+ * when the title wraps or the band grows), and a heading may only contain phrasing content,
+ * which <nav> is not. The <h1> cannot move either, because core's common.js places notices
+ * with `$('.wrap h1, .wrap h2').first()` and `$('.wrap').find('> h1')`: wrapping it in a div
+ * breaks the second selector outright and makes the first one drop notices inside the wrapper.
+ * The landmark is the price of that; `aria-current="page"` and the links themselves survive.
+ *
+ * Plain text rather than a pill, decided on the measurements: a pill's white-at-18% fill
+ * LIGHTENS the surface under the label, and the text inside it read 3.39:1 against 4.65:1 out
+ * on the band. The hierarchy is WEIGHT, not opacity, for the same reason: the current page at
+ * 80% white measured 3.58:1, under the 4.5:1 line for 13px text.
+ * ========================================================================== */
+.shorezella-admin h1 .shorezella-crumb {
+    order: -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 12px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.shorezella-admin h1 .shorezella-crumb a {
+    color: #fff;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.shorezella-admin h1 .shorezella-crumb a:hover,
+.shorezella-admin h1 .shorezella-crumb a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Core's blue focus ring reaches these links too. Same treatment as everywhere else: nothing
+   for the mouse, a white ring for the keyboard, a transparent outline for High Contrast. */
+.shorezella-admin h1 .shorezella-crumb a:focus {
+    box-shadow: none;
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+}
+
+.shorezella-admin h1 .shorezella-crumb a:focus-visible {
+    outline-color: #fff;
+}
+
+/* The page you are on. Bold rather than dimmed: see the note above. */
+.shorezella-admin h1 .shorezella-crumb .shorezella-crumb-here {
+    font-weight: 600;
+}
+
+/* The separator is decoration, hidden from screen readers in the markup, so it only has to
+   be quiet enough not to read as part of either label. */
+.shorezella-admin h1 .shorezella-crumb span[aria-hidden] {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* =============================================================================
+ * Static note  (NOT a message)
+ * Markup: <div class="shorezella-note"><p>...</p></div>
+ *
+ * For a sentence that is always true about the section it sits in: a product boundary, a
+ * prerequisite, a word of explanation. The distinction matters because a `.notice` is
+ * core's and takes core's colours, and `.notice-info` is painted with
+ * `--wp-admin-theme-color`, which on the default scheme is #3858e9. That put an indigo bar
+ * down the side of "CargoTide saves 1 site", on a teal screen, and the answer is NOT to
+ * re-tint the notice (see Messages below, that rule stands) but to stop calling something a
+ * notice when it never changes and reports nothing.
+ * ========================================================================== */
+.shorezella-admin .shorezella-note {
+    background: var(--shorezella-page-bg);
+    border-left: 4px solid var(--shorezella-accent);
+    border-radius: var(--shorezella-radius-sm);
+    padding: 10px 14px;
+    margin: 12px 0;
+    color: var(--shorezella-navy);
+}
+
+.shorezella-admin .shorezella-note p {
+    margin: 0;
+}
+
+.shorezella-admin .shorezella-note p + p {
+    margin-top: 8px;
+}
+
+/* =============================================================================
+ * Messages
+ * WordPress's own notice, with one of our corners on it. The STATE COLOURS are core's
+ * and stay core's: green for saved, red for failed, and whatever the admin colour
+ * scheme the user picked paints them. Re-tinting all four states to the palette is
+ * prettier and says less, and it made two of our own plugins look like different
+ * products side by side. The radius lives here rather than in one plugin's stylesheet
+ * for the same reason: a message should look the same in every product we ship.
+ * ========================================================================== */
+.shorezella-admin .notice {
+    border-radius: var(--shorezella-radius-sm);
+}
+
+/* =============================================================================
+ * Dismiss  ("x" in the corner of a card)
+ * Markup: <button type="button" class="shorezella-dismiss" aria-label="Dismiss"></button>
+ *         inside a card with `position: relative`.
+ *
+ * The glyph is a dashicon rather than a typed x on purpose. A text x is placed by the
+ * body font's metrics, and in Inter its ink is 10px tall with 9px above it and 7px
+ * below inside a 26px button, so it sits 1px low in the middle of its own hover circle,
+ * which is exactly what the owner spotted. A dashicon is drawn centred in its own em
+ * box, and flex centring puts that box in the middle of the button, so the circle and
+ * the cross share a centre whatever font the site is using. This is also how core
+ * draws its own `.notice-dismiss`.
+ * ========================================================================== */
+.shorezella-admin .shorezella-dismiss {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    color: #8a94a6;
+    cursor: pointer;
+}
+
+.shorezella-admin .shorezella-dismiss::before {
+    content: '\f335';
+    font: normal 20px/1 dashicons;
+    speak: never;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.shorezella-admin .shorezella-dismiss:hover,
+.shorezella-admin .shorezella-dismiss:focus-visible {
+    color: var(--shorezella-navy);
+    background: rgba(11, 42, 68, 0.06);
+}
+
+/* Section sub-headings inside a card. Rendered as a filled light-blue band
+   (matches Advanced Login Styler's `.als-settings-content form h2`), not a plain
+   underline - the navy title sits in a page-tinted rounded box. */
+.shorezella-admin .shorezella-card h2,
+.shorezella-admin form h2 {
+    color: var(--shorezella-heading);
+    background: var(--shorezella-page-bg);
+    border-bottom: 2px solid var(--shorezella-accent);
+    padding: 10px;
+    border-radius: var(--shorezella-radius-sm);
+    margin-top: 20px;
+}
+/* When a heading band OPENS a card, drop its top margin so it carries only the
+   card's own 20px padding (otherwise padding 20 + margin 20 double up to ~40px and
+   the band floats too low). Two cases must match: a <div> card whose h2 is the real
+   first child, AND a <form> card where settings_fields() emits hidden inputs first,
+   so the opening h2 is the sibling right AFTER a hidden input (a plain :first-child
+   selector misses it, which is why form tabs used to sit at 40px while a plain-div
+   tab like License sat at 20px). Later section h2s in the same card are preceded by
+   a table/fields, not a hidden input, so they keep their margin for separation. */
+.shorezella-admin .shorezella-card > h2:first-child,
+.shorezella-admin form > h2:first-child,
+.shorezella-admin form > input[type="hidden"] + h2 { margin-top: 0; }
+
+/* =============================================================================
+ * Form table (WP Settings API markup)
+ * ========================================================================== */
+.shorezella-admin table.form-table th {
+    width: 250px;
+    color: var(--shorezella-heading);
+    padding: 10px;
+    font-family: var(--shorezella-font-body);
+}
+
+.shorezella-admin table.form-table td {
+    padding: 10px;
+}
+
+/* Focus state for text-like inputs. */
+.shorezella-admin input[type="text"]:focus,
+.shorezella-admin input[type="number"]:focus,
+.shorezella-admin input[type="email"]:focus,
+.shorezella-admin input[type="url"]:focus,
+.shorezella-admin input[type="password"]:focus,
+.shorezella-admin select:focus,
+.shorezella-admin textarea:focus {
+    border-color: var(--shorezella-accent);
+    box-shadow: 0 0 5px var(--shorezella-focus-ring);
+    outline: none;
+}
+
+/* =============================================================================
+ * Tick boxes, radios and the file control
+ *
+ * WordPress paints a CHECKED radio or checkbox with --wp-admin-theme-color, which is #3858e9
+ * on the default scheme. Measured on our own screens: background and border both rgb(56, 88,
+ * 233). Every plugin we ship therefore had indigo selections sitting next to teal buttons, and
+ * it went unnoticed for the same reason it always does, which is that nothing is broken and
+ * the control is 16px across.
+ *
+ * The fill is `--shorezella-accent`, so a selected box matches the buttons beside it. The
+ * border is the DARKER accent on purpose: white-on-accent measures 2.93:1, which is the same
+ * bargain every button label in this kit already makes and fine for a label, but a checkbox
+ * has a second job, which is to show at a glance whether it is ticked. That reading is
+ * fill-against-page, #27a4c2 on white, also 2.93:1. The darker edge at 4.1:1 carries the state
+ * even when the fill does not.
+ *
+ * The tick itself is core's, drawn with `content: url("data:image/svg+xml...")` and
+ * `fill='#ffffff'` baked into the URI. It stays core's. Recolouring it would mean restating
+ * the whole data URI here and maintaining a copy of a core asset forever, to change a white
+ * tick into a different white tick.
+ * ========================================================================== */
+.shorezella-admin input[type="checkbox"]:checked,
+.shorezella-admin input[type="radio"]:checked {
+    background-color: var(--shorezella-accent);
+    border-color: var(--shorezella-accent-hover);
+}
+
+/* The radio's dot is a ::before, not the tick SVG, so it is ours to state. */
+.shorezella-admin input[type="radio"]:checked::before {
+    background-color: var(--shorezella-on-accent);
+}
+
+/* Core rings a focused control with `box-shadow: 0 0 0 1px var(--wp-admin-theme-color)` and
+   it survives a click, which is the same indigo halo that has been found on our links, our
+   pill and our buttons. Same treatment: kill the shadow, keep a transparent outline so
+   nothing reflows when it comes back, and paint it only for a keyboard. */
+.shorezella-admin input[type="checkbox"]:focus,
+.shorezella-admin input[type="radio"]:focus,
+.shorezella-admin input[type="file"]:focus {
+    box-shadow: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    border-color: var(--shorezella-accent);
+}
+
+.shorezella-admin input[type="checkbox"]:focus-visible,
+.shorezella-admin input[type="radio"]:focus-visible,
+.shorezella-admin input[type="file"]:focus-visible {
+    outline-color: var(--shorezella-accent);
+}
+
+/* The file control had no box at all, in a column where every other control has one: no
+   border, transparent background, 3px of padding and a grey system button. It now reads as
+   the same kind of field as the text input above it. */
+.shorezella-admin input[type="file"] {
+    box-sizing: border-box;
+    max-width: 100%;
+    /* 4px, not 9px: the button INSIDE the control is 30px tall, so the outer padding is
+       what is left over. 4 + 30 + 4 + 2 borders is the 40px the text fields measure. */
+    padding: 4px 12px;
+    background: var(--shorezella-surface, #fff);
+    border: 1px solid #949494;   /* measured off the text field beside it, not guessed */
+    border-radius: var(--shorezella-radius-sm);
+    color: var(--shorezella-navy);
+    font-family: var(--shorezella-font-body);
+    font-size: 13px;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+/* Two spellings of the same pseudo-element, and they MUST be separate rules. A selector list
+   is discarded whole if any one of its selectors fails to parse, so pairing a standard name
+   with a vendor one in a single list means the browser that only knows the other gets neither.
+   That exact mistake is already costing this project seven dead rules in the Elementor kit. */
+.shorezella-admin input[type="file"]::file-selector-button {
+    margin: 0 12px 0 0;
+    padding: 5px 14px;
+    border: none;
+    border-radius: var(--shorezella-radius-sm);
+    background: var(--shorezella-accent);
+    color: var(--shorezella-on-accent);
+    font-family: var(--shorezella-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.shorezella-admin input[type="file"]::-webkit-file-upload-button {
+    margin: 0 12px 0 0;
+    padding: 5px 14px;
+    border: none;
+    border-radius: var(--shorezella-radius-sm);
+    background: var(--shorezella-accent);
+    color: var(--shorezella-on-accent);
+    font-family: var(--shorezella-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+.shorezella-admin input[type="file"]:hover::file-selector-button {
+    background: var(--shorezella-accent-hover);
+}
+
+.shorezella-admin input[type="file"]:hover::-webkit-file-upload-button {
+    background: var(--shorezella-accent-hover);
+}
+
+
+/* =============================================================================
+ * Buttons  (WP .button / .button-primary, or .shorezella-button)
+ *
+ * The 5px that separates a button from the control beside it belongs to the PAIR, not to
+ * the button. Written onto the button itself, as `margin-left: 5px`, it also indented every
+ * button that starts a line: a cross-sell card's button sat 5px right of the description
+ * directly above it, which the owner spotted the moment the text above it was squared off.
+ * ========================================================================== */
+.shorezella-admin .button,
+.shorezella-admin .button-primary,
+.shorezella-admin .shorezella-button {
+    background: var(--shorezella-accent);
+    color: var(--shorezella-on-accent);
+    border: none;
+    border-radius: var(--shorezella-radius-sm);
+    padding: 7px 16px;
+    margin-top: 0;
+    /* 34px tall: a touch above WordPress's 30px default for a more premium feel,
+       while staying close to Advanced Login Styler. line-height fills the content
+       box (34 minus 14 padding) so the label is vertically centred in any admin
+       font (Inter included). */
+    height: 34px;
+    min-height: 34px;
+    line-height: 20px;
+    box-sizing: border-box;
+    cursor: pointer;
+    text-shadow: none;
+    text-align: center;
+    vertical-align: middle;
+    transition: background-color 0.15s ease;
+
+    /* The label is centred by LAYOUT, not by arithmetic. The height above is fixed and the
+       padding below it is what used to centre the text, so any core size modifier that
+       rewrites the padding left the label hanging at the top of the box: `.button-small`
+       sets `padding: 0 8px`, and the Download link in the packages table measured 4px of
+       space above its text and 16px below. `button-large` and `button-hero` would do the
+       same. Flex centring does not care what the padding is. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The gap goes back wherever a button actually follows something on the same line. */
+.shorezella-admin .button + .button,
+.shorezella-admin .button-primary + .button,
+.shorezella-admin .button + .button-primary,
+.shorezella-admin .shorezella-button + .shorezella-button,
+.shorezella-admin input + .button,
+.shorezella-admin select + .button,
+.shorezella-admin input + .button-primary,
+.shorezella-admin select + .button-primary {
+    margin-left: 5px;
+}
+
+/* Core rings every focused button with
+   `box-shadow: 0 0 0 1.5px var(--wp-admin-theme-color)`, #3858e9 on the default scheme, and
+   the primary adds `inset 0 0 0 1px #fff` on top of it. So an accent button wears a blue edge
+   from the moment it is clicked, and on a LINK button it stays there, because `target="_blank"`
+   leaves the original tab focused: that is the blue edge around "View plugin" on the cross-sell
+   cards. The tabs have had this treatment since the kit was written; the buttons had not.
+   Same shape as everywhere else: nothing for the mouse, an on-brand ring for the keyboard,
+   and a transparent outline so Windows High Contrast still has something to draw.
+
+   This rule has to restate the RESTING colours as well. Core does not only add the ring on
+   `:focus`, it repaints the button (`.wp-core-ui .button-primary:focus` sets the background to
+   the scheme colour), so dropping our own `:focus` declaration hands a clicked button to core
+   entirely: measured at solid #3858e9 on the primary and transparent on the secondary. It
+   comes BEFORE the hover rule on purpose, because the two tie on specificity and the later
+   one wins, and a keyboard-focused button has to be able to look hovered. */
+.shorezella-admin .button:focus,
+.shorezella-admin .button-primary:focus,
+.shorezella-admin .shorezella-button:focus {
+    background: var(--shorezella-accent);
+    color: var(--shorezella-on-accent);
+    border: none;
+    box-shadow: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+/* `:focus-visible` rather than `:focus`, so a button clicked with the mouse does not stay in
+   its hover colour after the pointer has left it. A keyboard tab still darkens it, and gets
+   the ring. */
+.shorezella-admin .button:hover,
+.shorezella-admin .button:focus-visible,
+.shorezella-admin .button-primary:hover,
+.shorezella-admin .button-primary:focus-visible,
+.shorezella-admin .shorezella-button:hover,
+.shorezella-admin .shorezella-button:focus-visible {
+    background: var(--shorezella-accent-hover);
+    color: var(--shorezella-on-accent);
+    border: none;
+}
+
+.shorezella-admin .button:focus-visible,
+.shorezella-admin .button-primary:focus-visible,
+.shorezella-admin .shorezella-button:focus-visible {
+    outline-color: var(--shorezella-accent);
+}
+
+/* Pressing one must not flash blue either. Core's `:active` repaints the button in the admin
+   colour scheme (a secondary drops to an 8% blue tint, a primary goes solid #183ad6), so for
+   the length of every press our button is somebody else's button. */
+.shorezella-admin .button:active,
+.shorezella-admin .button-primary:active,
+.shorezella-admin .shorezella-button:active {
+    background: var(--shorezella-accent-hover);
+    color: var(--shorezella-on-accent);
+    border: none;
+    box-shadow: none;
+}
+
+/* Disabled buttons stay a (dimmed) accent button, not bare grey text, so they
+   keep the same size and alignment as active ones. */
+.shorezella-admin .button:disabled,
+.shorezella-admin .button[disabled],
+.shorezella-admin .button.disabled,
+.shorezella-admin .button-primary:disabled,
+.shorezella-admin .shorezella-button:disabled {
+    background: var(--shorezella-accent) !important;
+    color: var(--shorezella-on-accent) !important;
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* =============================================================================
+ * Nav tabs  (WP .nav-tab-wrapper markup)
+ * ========================================================================== */
+/* Tab bar: equal band above and below, no connecting underline, no wrap. */
+.shorezella-admin .nav-tab-wrapper {
+    margin: 20px 0;
+    padding-top: 0;
+    border-bottom: 0;
+    overflow: hidden;
+    display: flex;
+}
+
+/* Inactive tabs keep WordPress core's grey chip look (#dcdcde fill + hairline
+   border), exactly as Advanced Login Styler does - we override only padding here
+   and leave the fill/border to core, so the two plugins render identically. */
+.shorezella-admin .nav-tab {
+    display: inline-block;
+    padding: 10px 20px;
+    flex-shrink: 0;
+    /* The kit's global `a` colour would otherwise tint inactive tab labels accent
+       blue; ALS shows them dark, so pin the resting colour to navy. */
+    color: var(--shorezella-navy);
+}
+
+.shorezella-admin .nav-tab-active,
+.shorezella-admin .nav-tab-active:focus {
+    background-color: var(--shorezella-accent);
+    color: var(--shorezella-on-accent) !important;
+    cursor: default;
+}
+
+.shorezella-admin .nav-tab:hover {
+    background-color: var(--shorezella-accent-hover);
+    color: var(--shorezella-on-accent);
+}
+
+/* Clicking a tab (it is an <a> link) must not leave WordPress core's blue focus
+   box-shadow behind after navigation. Suppress the ring for pointer interaction;
+   keep an accessible, on-brand ring for keyboard users (:focus-visible). */
+.shorezella-admin .nav-tab:focus {
+    box-shadow: none;
+    outline: none;
+}
+.shorezella-admin .nav-tab:focus-visible {
+    outline: 2px solid var(--shorezella-accent);
+    outline-offset: -2px;
+    box-shadow: none;
+}
+
+/* =============================================================================
+ * Tooltip  ("?" marker + hover bubble)
+ * Markup: <span class="shorezella-tooltip">?
+ *            <span class="shorezella-tooltiptext">Help text</span>
+ *         </span>
+ * ========================================================================== */
+.shorezella-admin .shorezella-tooltip {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    font-size: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    background-color: var(--shorezella-accent);
+    color: var(--shorezella-on-accent);
+    border: 1px solid var(--shorezella-accent-hover);
+    margin-right: 20px;
+    vertical-align: middle;
+}
+
+/* A marker placed AFTER the thing it explains, which is what a checkbox row needs: the
+   label is the control, so there is no "start of the cell" to lead. Mirror the spacing, or
+   the circle touches the last letter while 20px of air hangs off its right. */
+.shorezella-admin .shorezella-tooltip.is-after {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* The control column. A leading marker pushes its field right by one gutter, but the next
+   block in the same cell starts back at the cell's edge, so an action row, a hint or a
+   generated key hangs 42px to the left of the field it belongs to. Measured on CargoTide's
+   Settings tab: textarea and toggle at x=545, the "Generate a pairing key" button at x=503.
+   Indent everything that follows the marker and the cell has one left edge again.
+
+   Scoped to a cell whose FIRST child is the marker, so a row that never had one is not
+   moved, and `~` rather than `+` because the field itself sits between them.
+
+   Only the things that START A NEW LINE under the control are listed. A control that sits
+   BESIDE the marker, a fieldset of radios, a grid of checkboxes, is already in the right
+   column and indenting it again pushes it out or wraps it onto its own line: measured at
+   545 -> 587 on CargoTide's Push tab and a 26px taller row on its Settings tab before this
+   was narrowed. */
+.shorezella-admin td > .shorezella-tooltip:first-child ~ p,
+.shorezella-admin td > .shorezella-tooltip:first-child ~ ul,
+.shorezella-admin td > .shorezella-tooltip:first-child ~ ol,
+.shorezella-admin td > .shorezella-tooltip:first-child ~ .notice {
+    margin-left: var(--shorezella-tip-gutter);
+}
+
+.shorezella-admin .shorezella-tooltip .shorezella-tooltiptext {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    /* 300, not 220. Help text that genuinely explains a setting runs to two or three short
+       paragraphs with an example, and 220px turned that into a column of ten or more lines.
+       The half-width offset has to move with it or the bubble stops being centred on its
+       marker: these two numbers are a pair and changing one alone is the bug. */
+    margin-left: -150px;
+    width: 300px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border-radius: 6px;
+    /* LEFT, not centred. The marker above is a single "?" and is centred in its own rule;
+       this is a paragraph. Help text long enough to actually explain something runs to eight
+       or ten lines in a 220px column, and centred prose gives every line a different starting
+       point, so the eye has to hunt for the start of each one. Measured at 227px tall on the
+       longest of them, which is where it stops being a label and starts being something you
+       read. */
+    text-align: left;
+    line-height: 1.45;
+    font-size: 13px;
+    background-color: var(--shorezella-accent);
+    color: var(--shorezella-on-accent);
+}
+
+/* One block per paragraph. Spans rather than <p>, because the bubble is a <span> inside a
+   <span> and a <p> is flow content, which may not sit inside phrasing content. The gap is on
+   the SECOND and later blocks, so a one-paragraph tip keeps the padding it always had. */
+.shorezella-admin .shorezella-tooltip .shorezella-tooltiptext .shorezella-tipp {
+    display: block;
+}
+
+.shorezella-admin .shorezella-tooltip .shorezella-tooltiptext .shorezella-tipp + .shorezella-tipp {
+    margin-top: 9px;
+}
+
+.shorezella-admin .shorezella-tooltip .shorezella-tooltiptext::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--shorezella-accent) transparent transparent transparent;
+}
+
+.shorezella-admin .shorezella-tooltip:hover .shorezella-tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* =============================================================================
+ * Toggle switch
+ * Markup: <label class="shorezella-toggle">
+ *            <input type="checkbox"><span class="shorezella-slider"></span>
+ *         </label>
+ * ========================================================================== */
+.shorezella-admin .shorezella-toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.shorezella-admin .shorezella-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.shorezella-admin .shorezella-toggle .shorezella-slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 24px;
+    transition: background-color 0.4s ease;
+}
+
+.shorezella-admin .shorezella-toggle .shorezella-slider::before {
+    content: '';
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.4s ease;
+}
+
+.shorezella-admin .shorezella-toggle input:checked + .shorezella-slider {
+    background-color: var(--shorezella-accent);
+}
+
+.shorezella-admin .shorezella-toggle input:checked + .shorezella-slider::before {
+    transform: translateX(26px);
+}
+
+.shorezella-admin .shorezella-toggle input:focus + .shorezella-slider {
+    box-shadow: 0 0 5px var(--shorezella-focus-ring);
+}
+
+/* =============================================================================
+ * Links
+ * ========================================================================== */
+.shorezella-admin a {
+    color: var(--shorezella-accent);
+}
+
+.shorezella-admin a:hover,
+.shorezella-admin a:focus {
+    color: var(--shorezella-accent-hover);
+}

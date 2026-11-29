@@ -1,0 +1,884 @@
+/**
+ * CargoTide admin screen. Every colour comes from the brand kit tokens.
+ *
+ * Depends on shorezella-admin.css, which paints the title band, cards, tabs, buttons,
+ * tooltips and toggles. Only what is specific to this plugin lives here.
+ */
+
+/* The [hidden] attribute only works through the user-agent's display:none, and WordPress
+   core's `.wp-core-ui .button { display: inline-block }` out-specifies it, so a button marked
+   hidden renders anyway. That is what left the push Cancel button visible before a transfer
+   had started. Restore the attribute's meaning for everything on this screen. */
+.shorezella-admin [hidden] {
+	display: none !important;
+}
+
+/* No width cap. A card is already the measure: capping the paragraph inside it at 780px
+   broke a one-line sentence onto two or three lines with half the card empty beside it,
+   which reads as a layout fault rather than as a reading aid. */
+.shorezella-admin .cargotide-intro {
+	margin: 0 0 14px;
+	color: #5b7688;
+}
+
+/* A card's opening paragraph sits under the heading band, so it keeps no top margin. */
+.shorezella-admin .shorezella-card > .cargotide-intro:first-child,
+.shorezella-admin form > .cargotide-intro:first-child {
+	margin-top: 0;
+}
+
+.shorezella-admin .cargotide-types {
+	float: none;
+	margin: 0 0 14px;
+	padding: 0;
+}
+
+.shorezella-admin .cargotide-types li {
+	display: inline-block;
+	margin: 0;
+}
+
+.shorezella-admin .cargotide-count {
+	color: var( --shorezella-accent, #27a4c2 );
+	font-variant-numeric: tabular-nums;
+}
+
+/* Image counts and ids line up in a column, so give the digits equal width. */
+.shorezella-admin .cargotide-num {
+	text-align: right;
+	width: 5.5em;
+	font-variant-numeric: tabular-nums;
+}
+
+.shorezella-admin .cargotide-id {
+	color: #7b8a97;
+}
+
+/* "+3 variations": rows that travel with this one without being ticked. */
+.shorezella-admin .cargotide-kids {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 7px;
+	border-radius: 10px;
+	background: #eaf2f7;
+	color: #416b7f;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.shorezella-admin .cargotide-slug {
+	font-size: 12px;
+}
+
+.shorezella-admin .cargotide-actions {
+	margin: 14px 0 0;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+/* This row spaces itself with `gap`, so it does not want the kit's pair spacing as well:
+   8px of gap plus 5px of margin is 13px between two buttons that should be 8 apart. */
+.shorezella-admin .cargotide-actions .button {
+	margin-left: 0;
+}
+
+/* Status text gets its own wrapping column so a long message can never widen the table
+   and force a horizontal scrollbar (see the house standard, A8). */
+.shorezella-admin .cargotide-state {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.shorezella-admin .cargotide-state.is-ok { color: #16808e; }
+.shorezella-admin .cargotide-state.is-warn { color: #9a6100; }
+.shorezella-admin .cargotide-state.is-bad { color: #c0392b; }
+.shorezella-admin .cargotide-state.is-idle { color: #8a94a6; }
+
+/* The apply log can run long; keep it scrollable rather than stretching the page. */
+.shorezella-admin .cargotide-log {
+	background: var( --shorezella-surface, #fff );
+	border: 1px solid #ccd0d4;
+	border-radius: var( --shorezella-radius-sm, 5px );
+	padding: 12px 14px;
+	margin: 0;
+	max-height: 420px;
+	overflow: auto;
+	white-space: pre-wrap;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.shorezella-admin .cargotide-warn {
+	border-left: 4px solid var( --shorezella-amber, #f5a623 );
+}
+
+/* Wide tables scroll inside their own box; the page itself never scrolls sideways. */
+.shorezella-admin .cargotide-scroll {
+	overflow-x: auto;
+	max-width: 100%;
+}
+
+/* A help marker beside a control that is several lines tall belongs level with the FIRST
+   line of it. The kit's default vertical-align:middle would drop it halfway down a four-row
+   textarea, which reads as if it belongs to nothing. The control has to be top-aligned too,
+   or it keeps sitting on the line box baseline and the marker moves instead. */
+.shorezella-admin .shorezella-tooltip.is-top {
+	vertical-align: top;
+	margin-top: 4px;
+}
+.shorezella-admin .form-table td > textarea,
+.shorezella-admin .form-table td > fieldset,
+.shorezella-admin .form-table td > .cargotide-typegrid {
+	vertical-align: top;
+}
+.shorezella-admin .cargotide-typegrid {
+	display: inline-block;
+	max-width: calc( 100% - 48px );
+}
+.shorezella-admin .form-table td > fieldset {
+	display: inline-block;
+}
+
+.shorezella-admin .cargotide-settings textarea {
+	width: 100%;
+	max-width: 560px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+}
+
+.shorezella-admin .cargotide-hint {
+	display: block;
+	margin-top: 6px;
+	color: #5b7688;
+	max-width: 560px;
+}
+
+.shorezella-admin .cargotide-type {
+	display: inline-block;
+	min-width: 210px;
+	margin: 0 0 4px;
+}
+
+/* An inline form inside a card would otherwise become a nested white card of its own:
+   the kit styles EVERY <form> under .shorezella-admin as a card. Opt these out. */
+.shorezella-admin form.cargotide-inline,
+.shorezella-admin form.cargotide-bare {
+	display: inline;
+	background: none;
+	padding: 0;
+	box-shadow: none;
+	border-radius: 0;
+}
+.shorezella-admin form.cargotide-bare {
+	display: block;
+}
+
+/* Every action in a row shares one pill system, so a row of them lines up (standard A8). */
+.shorezella-admin .cargotide-rowactions {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	white-space: nowrap;
+}
+/* The buttons inside one inline form are a single flex child of the row, so the row's gap
+   does not reach between them. Give the form the same gap. */
+.shorezella-admin .cargotide-rowactions form.cargotide-inline {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+/* Same as the action row above: this one has its own `gap` and does not want pair spacing. */
+.shorezella-admin .cargotide-rowactions .button {
+	min-width: 84px;
+	margin-left: 0;
+}
+
+/* One primary, the rest outlined. The kit fills EVERY .button with accent, which is right
+   for a lone Save but reads as several equal choices when three sit side by side. So in an
+   action row or an action paragraph, only .button-primary keeps the fill. */
+.shorezella-admin .cargotide-rowactions .button:not(.button-primary),
+.shorezella-admin .cargotide-reveal-row .button:not(.button-primary),
+.shorezella-admin .cargotide-actions .button:not(.button-primary) {
+	background: var( --shorezella-surface, #fff );
+	border: 1px solid var( --shorezella-accent, #27a4c2 );
+	color: var( --shorezella-accent, #27a4c2 );
+}
+.shorezella-admin .cargotide-reveal-row .button:not(.button-primary):focus,
+.shorezella-admin .cargotide-rowactions .button:not(.button-primary):focus,
+.shorezella-admin .cargotide-actions .button:not(.button-primary):focus {
+	background: var( --shorezella-surface, #fff );
+	border: 1px solid var( --shorezella-accent, #27a4c2 );
+	color: var( --shorezella-accent, #27a4c2 );
+}
+/* `:focus-visible`, not `:focus`, for the same reason the kit uses it: this is a LINK or a
+   submit, and after a mouse click it would otherwise stay filled with the pointer long gone.
+   A keyboard tab still fills it, and the kit draws the ring. */
+.shorezella-admin .cargotide-reveal-row .button:not(.button-primary):hover,
+.shorezella-admin .cargotide-reveal-row .button:not(.button-primary):focus-visible,
+.shorezella-admin .cargotide-reveal-row .button:not(.button-primary):active,
+.shorezella-admin .cargotide-rowactions .button:not(.button-primary):hover,
+.shorezella-admin .cargotide-rowactions .button:not(.button-primary):focus-visible,
+.shorezella-admin .cargotide-actions .button:not(.button-primary):hover,
+.shorezella-admin .cargotide-actions .button:not(.button-primary):focus-visible,
+.shorezella-admin .cargotide-rowactions .button:not(.button-primary):active,
+.shorezella-admin .cargotide-actions .button:not(.button-primary):active {
+	background: var( --shorezella-accent, #27a4c2 );
+	border-color: var( --shorezella-accent, #27a4c2 );
+	color: var( --shorezella-on-accent, #fff );
+}
+
+/* Messages are the kit's now, corner and all, so a saved message looks the same in every
+   product we ship. Nothing about them is set here. */
+
+/* Empty state: a plain sentence in a quiet box, with room for Zella's line. */
+.shorezella-admin .cargotide-empty {
+	margin: 0;
+	padding: 18px 20px;
+	border: 1px dashed #cfe0ef;
+	border-radius: var( --shorezella-radius-sm, 5px );
+	background: #fbfdff;
+	color: #5b7688;
+}
+
+/* Numbered pager under a long list. Active page is an accent pill. */
+.shorezella-admin .cargotide-pager {
+	margin: 14px 0 0;
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+.shorezella-admin .cargotide-pager .page-numbers {
+	display: inline-block;
+	min-width: 30px;
+	padding: 5px 9px;
+	border: 1px solid #d5e3f0;
+	border-radius: var( --shorezella-radius-sm, 5px );
+	text-align: center;
+	text-decoration: none;
+	line-height: 1.4;
+}
+.shorezella-admin .cargotide-pager .page-numbers:hover {
+	border-color: var( --shorezella-accent, #27a4c2 );
+}
+.shorezella-admin .cargotide-pager .page-numbers.current {
+	background: var( --shorezella-accent, #27a4c2 );
+	border-color: var( --shorezella-accent, #27a4c2 );
+	color: #fff;
+}
+.shorezella-admin .cargotide-pager .page-numbers.dots {
+	border-color: transparent;
+}
+.shorezella-admin .cargotide-pagecount {
+	margin-left: auto;
+	color: #5b7688;
+	font-size: 12.5px;
+}
+
+/* ---- push tab ------------------------------------------------------------
+   The bar is a plain div pair rather than <progress>, which cannot be styled
+   consistently across browsers and reads oddly to a screen reader when the
+   total is not known until the transfer opens. */
+.shorezella-admin .cargotide-push select { max-width: 100%; }
+
+.shorezella-admin .sitepack-bar {
+	height: 8px;
+	border-radius: 999px;
+	background: #e4edf2;
+	overflow: hidden;
+	margin: 6px 0 8px;
+}
+.shorezella-admin .sitepack-bar span {
+	display: block;
+	height: 100%;
+	width: 0;
+	border-radius: 999px;
+	background: linear-gradient( 90deg, #16808e, #2db4c0 );
+	transition: width .2s ease;
+}
+.shorezella-admin .sitepack-status { margin: 0; color: #5b7688; font-size: 13px; min-height: 18px; }
+
+.shorezella-admin ul.cargotide-log {
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 8px 0 0 18px;
+	list-style: disc;
+	color: #3c5566;
+	font-size: 13px;
+	max-height: none;
+}
+.shorezella-admin ul.cargotide-log li { margin: 0 0 4px; }
+
+/* A secret the site will never show again.
+ *
+ * It is a real field with a button beside it, not a block of text: the first version was a
+ * bare <code> with `user-select: all`, which copies in one click only if you already know
+ * that, and nothing on screen said so. The panel is deliberately loud, because the thing
+ * inside it is gone for good once this page is left. */
+/* Its own form, at the top of the tab. No margin collapse games: the form is the thing in
+   the flow and the panel fills it. */
+
+.shorezella-admin .cargotide-reveal {
+	max-width: 660px;
+	margin: 0;
+	padding: 12px 14px;
+	background: #effaf8;
+	border: 1px solid #b7e2dd;
+	border-left: 4px solid var( --shorezella-accent, #27a4c2 );
+	border-radius: var( --shorezella-radius-sm, 8px );
+}
+
+.shorezella-admin .cargotide-reveal-head {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin: 0 0 9px;
+	font-weight: 600;
+	color: var( --shorezella-navy, #0b2a44 );
+}
+
+.shorezella-admin .cargotide-reveal-head .dashicons {
+	color: var( --shorezella-accent, #27a4c2 );
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.shorezella-admin .cargotide-reveal-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+/* A whole row to itself. Sharing the row with the buttons left about fifty of the sixty-four
+   characters on screen, and a secret you cannot read in full is one you cannot check against
+   what you pasted on the other site. `min-width: 0` because a flex item will not otherwise
+   shrink below its content's minimum width, and this content is one unbreakable token. */
+.shorezella-admin input.cargotide-key {
+	flex: 1 1 100%;
+	min-width: 0;
+	height: 34px;
+	padding: 0 8px;
+	background: #fff;
+	border: 1px solid #c9d8e0;
+	border-radius: 6px;
+	font-family: Menlo, Consolas, monaco, monospace;
+	font-size: 13px;
+	color: var( --shorezella-navy, #0b2a44 );
+}
+
+/* Sixty-four monospace characters need about 500px. The worst case is not a phone, it is a
+   narrow laptop window with the admin menu still expanded, which leaves roughly 475px; below
+   782px wp-admin collapses the menu to icons and the room comes back. So the step down is
+   here, where it is needed, rather than at the usual breakpoint where it is not. */
+@media screen and ( max-width: 1100px ) {
+	.shorezella-admin input.cargotide-key { font-size: 12px; }
+}
+
+.shorezella-admin .cargotide-copied {
+	font-size: 12px;
+	font-weight: 600;
+	color: #16808e;
+}
+
+.shorezella-admin .cargotide-reveal-foot {
+	margin: 9px 0 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #5a7183;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.shorezella-admin .sitepack-bar span { transition: none; }
+}
+
+/* What is about to travel. Shown on the last screen before content moves to
+   another site, so it is a list of facts, not a summary line. */
+.shorezella-admin .cargotide-sending { margin: 6px 0 12px; padding: 0; list-style: none; }
+.shorezella-admin .cargotide-sending li {
+	padding: 8px 12px;
+	border: 1px solid #e4edf2;
+	border-radius: 8px;
+	margin: 0 0 6px;
+	background: #fff;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	align-items: baseline;
+}
+.shorezella-admin .cargotide-sending li span { color: #5b7688; font-size: 12.5px; text-transform: lowercase; }
+.cargotide-pub .dashicons { color: #16808e; vertical-align: text-top; }
+
+/* A toggle and its one-line label sit on the same baseline. */
+.shorezella-admin .cargotide-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+.shorezella-admin .cargotide-switch .cargotide-switch-text { color: var( --shorezella-navy, #0b2a44 ); }
+
+/* =============================================================================
+ * Confirmation modal
+ * Rendered at <body> level so the admin layout cannot clip it, which also puts it
+ * OUTSIDE .shorezella-admin: these rules are deliberately unscoped and repaint the
+ * buttons themselves, or WordPress core's blue .button-primary wins.
+ * ========================================================================== */
+.cargotide-modal-root {
+	position: fixed;
+	inset: 0;
+	z-index: 100010;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	font-family: var( --shorezella-font-body, sans-serif );
+}
+.cargotide-modal-overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba( 11, 42, 68, 0.55 );
+	backdrop-filter: blur( 2px );
+	animation: cargotide-modal-fade .15s ease both;
+}
+.cargotide-modal {
+	position: relative;
+	width: 100%;
+	max-width: 460px;
+	background: #fff;
+	border-radius: var( --shorezella-radius, 15px );
+	box-shadow: 0 18px 50px rgba( 11, 42, 68, 0.28 );
+	overflow: hidden;
+	animation: cargotide-modal-pop .18s cubic-bezier( .2, .8, .25, 1 ) both;
+}
+.cargotide-modal-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 20px 22px 0;
+}
+.cargotide-modal-icon {
+	flex: 0 0 auto;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba( 39, 164, 194, 0.12 );
+	color: var( --shorezella-accent, #27a4c2 );
+}
+.cargotide-modal-icon .dashicons { width: 22px; height: 22px; font-size: 22px; }
+.cargotide-modal.is-danger .cargotide-modal-icon {
+	background: rgba( 192, 57, 43, 0.1 );
+	color: #c0392b;
+}
+/* The same face and weight as a section heading inside a card, because that is what this
+   is: the title of one small panel. It was Outfit 700, the only one on the screen, which
+   read as a different product's dialog dropped on top of ours. The page's own h1 is the
+   display face and nothing else is. */
+.cargotide-modal-title {
+	margin: 0;
+	font-family: var( --shorezella-font-body, sans-serif );
+	font-size: 17px;
+	font-weight: 600;
+	color: var( --shorezella-navy, #0b2a44 );
+	line-height: 1.3;
+}
+.cargotide-modal-body {
+	margin: 12px 22px 4px;
+	color: #5b7688;
+	font-size: 13.5px;
+	line-height: 1.6;
+}
+.cargotide-modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 18px 22px 20px;
+}
+.cargotide-modal .cargotide-modal-actions .button {
+	min-width: 100px;
+	height: 34px;
+	line-height: 20px;
+	padding: 7px 16px;
+	border-radius: var( --shorezella-radius-sm, 5px );
+	box-sizing: border-box;
+	text-align: center;
+	cursor: pointer;
+}
+.cargotide-modal .cargotide-modal-actions .cargotide-modal-cancel {
+	background: #fff;
+	border: 1px solid #d5e3f0;
+	color: var( --shorezella-navy, #0b2a44 );
+	box-shadow: none;
+	text-shadow: none;
+}
+.cargotide-modal .cargotide-modal-actions .cargotide-modal-cancel:hover {
+	background: #fff;
+	border-color: var( --shorezella-accent, #27a4c2 );
+	color: var( --shorezella-accent, #27a4c2 );
+}
+.cargotide-modal .cargotide-modal-actions .cargotide-modal-confirm {
+	background: var( --shorezella-accent, #27a4c2 );
+	border: 1px solid var( --shorezella-accent, #27a4c2 );
+	color: #fff;
+	box-shadow: none;
+	text-shadow: none;
+}
+.cargotide-modal .cargotide-modal-actions .cargotide-modal-confirm:hover {
+	background: var( --shorezella-accent-hover, #18829a );
+	border-color: var( --shorezella-accent-hover, #18829a );
+	color: #fff;
+}
+.cargotide-modal .cargotide-modal-actions .cargotide-modal-confirm.is-danger {
+	background: #c0392b;
+	border-color: #c0392b;
+	color: #fff;
+}
+.cargotide-modal .cargotide-modal-actions .cargotide-modal-confirm.is-danger:hover {
+	background: #a5301f;
+	border-color: #a5301f;
+}
+@keyframes cargotide-modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cargotide-modal-pop {
+	from { opacity: 0; transform: translateY( 10px ) scale( .97 ); }
+	to   { opacity: 1; transform: translateY( 0 ) scale( 1 ); }
+}
+@media ( prefers-reduced-motion: reduce ) {
+	.cargotide-modal-overlay, .cargotide-modal { animation: none; }
+}
+
+/* =============================================================================
+ * Upgrade panel: information about the paid add-on, never a locked control.
+ * Rows are icon + name + description. There are no form controls in here on
+ * purpose, because a greyed-out setting reads to the review team as paid-gated
+ * functionality (wp.org guideline 5).
+ * ========================================================================== */
+.shorezella-admin .cargotide-pro-card {
+	position: relative;
+	margin-top: 22px;
+	border-left: 4px solid var( --shorezella-accent, #27a4c2 );
+}
+.shorezella-admin .cargotide-pro-card h2 {
+	border: 0;
+	margin-top: 0;
+	background: transparent;
+	padding: 0 0 6px;
+	border-radius: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.shorezella-admin .cargotide-pro-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: linear-gradient( 135deg, #2ac7e8, #16808e );
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	line-height: 1.4;
+}
+/* Drawn by the kit's .shorezella-dismiss. It used to be a typed x placed by the body
+   font's metrics, which left it 1px low inside its own hover circle. */
+.shorezella-admin .cargotide-featgrid {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 260px, 1fr ) );
+	gap: 14px;
+	margin: 12px 0 18px;
+}
+.shorezella-admin .cargotide-feat {
+	display: flex;
+	gap: 12px;
+	padding: 14px;
+	border: 1px solid #e2e9f2;
+	border-radius: var( --shorezella-radius-sm, 5px );
+	background: #fbfdff;
+}
+.shorezella-admin .cargotide-feat .dashicons {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	color: var( --shorezella-accent, #27a4c2 );
+	flex-shrink: 0;
+}
+.shorezella-admin .cargotide-feat strong { color: var( --shorezella-navy, #0b2a44 ); }
+.shorezella-admin .cargotide-feat p { margin: 4px 0 0; }
+
+/* =============================================================================
+ * "Our plugins" tab: showcase cards for the rest of the family.
+ * ========================================================================== */
+.shorezella-admin .cargotide-plugins-subhead { margin-top: 22px; }
+.shorezella-admin .cargotide-plugingrid {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 300px, 1fr ) );
+	gap: 16px;
+	margin: 12px 0 6px;
+}
+.shorezella-admin .cargotide-plugincard {
+	display: flex;
+	gap: 14px;
+	padding: 16px;
+	border: 1px solid #e2e9f2;
+	border-radius: var( --shorezella-radius-sm, 5px );
+	background: #fbfdff;
+}
+.shorezella-admin .cargotide-plugincard-icon {
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.shorezella-admin .cargotide-plugincard-icon img {
+	width: 48px;
+	height: 48px;
+	border-radius: 8px;
+	display: block;
+}
+.shorezella-admin .cargotide-plugincard-icon .dashicons {
+	font-size: 40px;
+	width: 40px;
+	height: 40px;
+	color: var( --shorezella-accent, #27a4c2 );
+}
+/* A column, so the button can be pushed to the bottom. Without it the button sits
+   straight under the description and a row of cards ends up with its buttons at four
+   different heights, one per description length: measured 19px apart at 1280px, where
+   one description wraps to five lines and the card beside it to four. The cards in a
+   grid row are already the same height, so bottom-aligning the button inside the card
+   lines up every button in the row. */
+.shorezella-admin .cargotide-plugincard-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+/* Only the button shrink-wraps. Doing it on the body with align-items took the price
+   paragraph down to its text width as well. */
+.shorezella-admin .cargotide-plugincard-body > .button {
+	margin-top: auto;
+	align-self: flex-start;
+}
+.shorezella-admin .cargotide-plugincard-body strong {
+	color: var( --shorezella-navy, #0b2a44 );
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+/* Three lines in every card, so the text ends at the same height whatever the blurb
+   length, the button sits the same 10px under it, and a row of buttons lines up. A longer
+   description ends in an ellipsis; the rest of it is one click away on the plugin's own
+   page. This is what wordpress.org does on its own plugin cards. Chosen from a comparison
+   of all three options, 3 Oct 2026. */
+.shorezella-admin .cargotide-plugincard-body p { margin: 4px 0 10px; }
+.shorezella-admin .cargotide-plugincard-body > p.description {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	min-height: 60px;
+}
+.shorezella-admin .cargotide-plugincard-meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	margin: 0 0 10px;
+}
+.shorezella-admin .cargotide-plugincard-installs { color: #6a7787; font-size: 12px; }
+.shorezella-admin .cargotide-plugincard-price {
+	margin: 0 0 10px;
+	font-weight: 700;
+	color: var( --shorezella-navy, #0b2a44 );
+}
+
+/* =============================================================================
+ * Readiness line
+ * One row under the tabs, on every tab. Deliberately quiet: it reports the state
+ * of the two ends, it does not scold. "Receiving: off" is the right and permanent
+ * setting for a machine that only pushes out, so nothing here is ever red.
+ * ========================================================================== */
+.shorezella-admin .cargotide-readiness {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 22px;
+	/* Same 20px the title band, the tab strip and the cards use, so the column runs on
+	   one rhythm instead of this one strip sitting 6px tighter than everything else. */
+	margin: 0 0 20px;
+	padding: 10px 16px;
+	background: #fff;
+	border: 1px solid #dce6ef;
+	border-radius: var( --shorezella-radius-sm, 5px );
+	font-size: 13px;
+	color: #5b7688;
+}
+
+.shorezella-admin .cargotide-readiness ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 22px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.shorezella-admin .cargotide-readiness li {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin: 0;
+}
+
+.shorezella-admin .cargotide-readiness b {
+	color: var( --shorezella-navy, #0b2a44 );
+	font-weight: 600;
+}
+
+/* A plain dot rather than a dashicon: an icon at this size sits on a different
+   optical weight from the text beside it and pulls the eye to a status line that
+   is meant to stay in the background. */
+.shorezella-admin .cargotide-readiness .cargotide-dot {
+	flex: 0 0 auto;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #c6d2dd;
+}
+.shorezella-admin .cargotide-readiness .cargotide-ready-ok .cargotide-dot {
+	background: var( --shorezella-accent, #27a4c2 );
+}
+
+.shorezella-admin .cargotide-readiness a {
+	text-decoration: none;
+}
+.shorezella-admin .cargotide-readiness a:hover,
+.shorezella-admin .cargotide-readiness a:focus {
+	text-decoration: underline;
+}
+
+/* Full-width so it wraps to its own line under the facts, and gone entirely once
+   the screen has nothing left to point out. */
+.shorezella-admin .cargotide-readiness .cargotide-ready-note {
+	flex: 1 1 100%;
+	margin: 0;
+	font-size: 12.5px;
+	color: #7a8fa0;
+}
+
+@media screen and ( max-width: 782px ) {
+	.shorezella-admin .cargotide-readiness ul {
+		gap: 6px 14px;
+	}
+}
+
+/* Where the credential comes from, under the two radios. Sized like a field description
+   because that is what it is, not a warning. */
+.shorezella-admin .cargotide-authhint {
+	max-width: 560px;
+	margin: 9px 0 0;
+	font-size: 12px;
+	line-height: 1.55;
+	color: #5a7183;
+}
+
+/* `[hidden]` is only a UA default of `display: none`, and ANY display declaration that
+   reaches the element beats it, which is how a hidden table row keeps showing. Both of these
+   are stated so neither can be undone by a rule further down the kit. */
+.shorezella-admin .cargotide-authhint[hidden],
+.shorezella-admin tr[data-cargotide-authrow][hidden] {
+	display: none !important;
+}
+
+/* "Clear activity log", above the table on the Activity tab.
+ *
+ * Mirrors AltTide's `.aialtte-activity-actions` declaration for declaration, because the same
+ * screen in two products has to be the same screen. Measured from AltTide rather than copied
+ * by eye: filled accent, white label, no border, right aligned, 20px in from the card edge.
+ * Do not fold this into `.cargotide-actions`, which outlines any button that is not primary. */
+.shorezella-admin .cargotide-activity-actions {
+	text-align: right;
+	margin: 8px 0 12px;
+}
+
+.shorezella-admin .cargotide-activity-actions form.cargotide-inline {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* A choice with a consequence attached.
+ *
+ * Three radios whose labels are "Update it", "Add it as a new draft" and "Skip it" are not a
+ * preference, they are three different things happening to somebody's live site, so each one
+ * carries a sentence saying what it costs. That makes the group tall, and the default inline
+ * run of labels becomes unreadable: the note under choice one sits level with the radio for
+ * choice two. One choice per line, and the note indented under its own label so the eye can
+ * see which radio it belongs to.
+ *
+ * The note is core's `.description`, not a class of ours. There is one of these groups in the
+ * plugin and a second grey-small-text class that has to be kept in step with core's is a
+ * liability for no gain. */
+.shorezella-admin fieldset.cargotide-choices {
+	display: block;
+	max-width: 560px;
+}
+
+.shorezella-admin fieldset.cargotide-choices label {
+	display: block;
+	font-weight: 600;
+}
+
+.shorezella-admin fieldset.cargotide-choices label + p.description {
+	margin: 2px 0 0 24px;
+	font-weight: 400;
+}
+
+.shorezella-admin fieldset.cargotide-choices p.description + label {
+	margin-top: 12px;
+}
+
+/* A row that does nothing until "Accept pushes" is on.
+ *
+ * Dimmed rather than hidden: somebody who has never switched the toggle on should still be
+ * able to READ what switching it on would give them, and a setting nobody can see is a
+ * setting nobody discovers. The pointer is blocked so a dimmed control cannot be clicked by
+ * accident, but the text stays selectable and the whole row stays in the tab order through
+ * its own readonly/disabled attributes, which are set server side so this works with
+ * JavaScript off. */
+.shorezella-admin tr.cargotide-gated.is-off > th,
+.shorezella-admin tr.cargotide-gated.is-off > td {
+	opacity: 0.55;
+	transition: opacity 120ms ease-in-out;
+}
+
+.shorezella-admin tr.cargotide-gated.is-off textarea,
+.shorezella-admin tr.cargotide-gated.is-off .button {
+	pointer-events: none;
+	background: #f6f7f7;
+}
+
+/* The sentence explaining WHY the row is dimmed. Rendered always and shown only while the
+   row is gated, so flipping the toggle reveals it without the script owning a second copy
+   of the wording. It is the one part of a dimmed row that stays fully legible. */
+.shorezella-admin tr.cargotide-gated .cargotide-gate-note {
+	display: none;
+}
+
+.shorezella-admin tr.cargotide-gated.is-off .cargotide-gate-note {
+	display: block;
+	opacity: 1;
+	font-style: italic;
+}
